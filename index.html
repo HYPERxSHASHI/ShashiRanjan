@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashi (@hyperxshashi) — Full-Stack Web Developer &amp; UI Designer</title>
+
+    <!-- Google Fonts: Anton, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Anton"', 'Impact', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F4EF',
+                        sand: '#EFECE4',
+                        charcoal: '#141210',
+                        muted: '#615C55',
+                        hairline: '#E3DDD2',
+                        amberbrand: '#E0882E',
+                        amberdeep: '#D97724',
+                        emeraldlive: '#16A34A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== 1. COLOR TOKENS & BASE ==================== */
+        :root {
+            --paper: #F6F4EF;
+            --white: #FFFFFF;
+            --sand: #EFECE4;
+            --charcoal: #141210;
+            --muted: #615C55;
+            --hairline: #E3DDD2;
+            --amber: #E0882E;
+            --amber-deep: #D97724;
+            --emerald: #16A34A;
+        }
+
+        /* Enforce auto scroll-behavior so custom rAF easeInOutQuint engine has full control.
+           Use overflow-x: clip (NEVER hidden) so position: sticky works flawlessly everywhere. */
+        html {
+            scroll-behavior: auto !important;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--charcoal);
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .editorial-serif {
+            font-family: 'Instrument Serif', Georgia, serif;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+
+        .meta-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* Warm Golden-Orange Gradient Backdrop with Subtle Micro-Dot Grid */
+        .hero-amber-bg {
+            background: linear-gradient(135deg, #E79338 0%, #DF8228 52%, #CE6D1C 100%);
+            position: relative;
+        }
+
+        .hero-amber-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
+            pointer-events: none;
+            background-image: radial-gradient(#141210 0.8px, transparent 0.8px);
+            background-size: 14px 14px;
+            z-index: 1;
+        }
+
+        /* ==================== 2. UNIVERSAL 3D TEXT-ROLL LINK MICRO-ANIMATION ==================== */
+        .roll-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            overflow: hidden;
+            vertical-align: middle;
+            perspective: 520px;
+        }
+
+        .roll-link-track {
+            position: relative;
+            display: inline-block;
+            height: 1.35em;
+            line-height: 1.35em;
+            overflow: hidden;
+        }
+
+        .roll-link-primary,
+        .roll-link-secondary {
+            display: block;
+            transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+            will-change: transform;
+        }
+
+        .roll-link-secondary {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            color: var(--amber);
+            transform: translateY(105%) rotateX(-75deg);
+            transform-origin: top center;
+        }
+
+        .roll-link:hover .roll-link-primary,
+        .roll-link:focus-visible .roll-link-primary,
+        .roll-trigger:hover .roll-link-primary {
+            transform: translateY(-105%) rotateX(75deg);
+        }
+
+        .roll-link:hover .roll-link-secondary,
+        .roll-link:focus-visible .roll-link-secondary,
+        .roll-trigger:hover .roll-link-secondary {
+            transform: translateY(0%) rotateX(0deg);
+        }
+
+        .roll-on-dark .roll-link-secondary {
+            color: #E79338;
+        }
+
+        .roll-on-orange .roll-link-secondary {
+            color: #141210;
+        }
+
+        .roll-on-btn-white .roll-link-secondary {
+            color: #D97724;
+        }
+
+        .roll-on-btn-dark .roll-link-secondary {
+            color: #F6F4EF;
+        }
+
+        /* ==================== 3. UNIVERSAL KINETIC GO-AND-COME-BACK ARROWS ==================== */
+        .kinetic-arrow {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ka-primary,
+        .ka-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .ka-right .ka-secondary {
+            position: absolute;
+            transform: translateX(-140%);
+        }
+
+        .arrow-trigger:hover .ka-right .ka-primary {
+            transform: translateX(140%);
+        }
+
+        .arrow-trigger:hover .ka-right .ka-secondary {
+            transform: translateX(0%);
+        }
+
+        .ka-up .ka-secondary {
+            position: absolute;
+            transform: translateY(140%);
+        }
+
+        .arrow-trigger:hover .ka-up .ka-primary {
+            transform: translateY(-140%);
+        }
+
+        .arrow-trigger:hover .ka-up .ka-secondary {
+            transform: translateY(0%);
+        }
+
+        .ka-diag .ka-secondary {
+            position: absolute;
+            transform: translate(-140%, 140%);
+        }
+
+        .arrow-trigger:hover .ka-diag .ka-primary {
+            transform: translate(140%, -140%);
+        }
+
+        .arrow-trigger:hover .ka-diag .ka-secondary {
+            transform: translate(0%, 0%);
+        }
+
+        /* ==================== 4. SCROLL-LINKED RIGHT-TO-CENTER MORPHING NAVBAR ==================== */
+        #morph-nav {
+            position: fixed;
+            z-index: 45;
+            align-items: center;
+            justify-content: space-between;
+            will-change: transform, left, top, width, padding, border-radius, background-color, box-shadow;
+        }
+
+        #morph-nav-brand,
+        #morph-nav-cta {
+            overflow: hidden;
+            white-space: nowrap;
+            will-change: max-width, opacity, transform;
+        }
+
+        .morph-nav-link {
+            will-change: transform, opacity;
+        }
+
+        #nav-active-pill {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 0;
+            width: 0;
+            border-radius: 9999px;
+            background: rgba(224, 136, 46, 0.14);
+            border: 1px solid rgba(224, 136, 46, 0.28);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ==================== 5. 3D AVATAR BREATHING & NATURAL BLINK ==================== */
+        #avatar-stage-3d {
+            perspective: 960px;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes idleBreath {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .avatar-breath {
+            animation: idleBreath 4.6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes eyeBlink {
+
+            0%,
+            92%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            96% {
+                transform: scaleY(0.08);
+            }
+        }
+
+        #avatar-eyes-blink {
+            transform-origin: 230px 186px;
+            animation: eyeBlink 4.2s ease-in-out infinite;
+        }
+
+        /* ==================== 6. CURATED SCROLL-STACKING PROJECT DECK ==================== */
+        .stack-card-wrapper {
+            position: sticky;
+            top: calc(80px + var(--index, 0) * 12px);
+            z-index: calc(10 + var(--index, 0));
+            margin-bottom: 2.25rem;
+        }
+
+        @media (min-width: 1024px) {
+            .stack-card-wrapper {
+                top: calc(96px + var(--index, 0) * 20px);
+                margin-bottom: 3rem;
+            }
+        }
+
+        .stack-card {
+            transform-origin: top center;
+            will-change: transform, filter;
+            transition: border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+
+        .stack-card:hover {
+            border-color: var(--amber);
+        }
+
+        @keyframes eqPulse {
+
+            0%,
+            100% {
+                transform: scaleY(0.28);
+            }
+
+            50% {
+                transform: scaleY(1);
+            }
+        }
+
+        .eq-bar {
+            transform-origin: bottom;
+            animation: eqPulse 1.15s ease-in-out infinite;
+        }
+
+        /* ==================== 7. SERVICES ACTIVE CARD & BUTTERY FAQ ACCORDION ==================== */
+        .service-card {
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+        }
+
+        .service-card.active-service {
+            border-color: var(--amber);
+            box-shadow: 0 22px 46px -24px rgba(224, 136, 46, 0.32);
+            background-color: #FFFFFF;
+        }
+
+        .faq-card {
+            position: relative;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+        }
+
+        .faq-card.open {
+            border-color: var(--amber);
+            background-color: #FFFFFF;
+            box-shadow: 0 18px 40px -24px rgba(20, 18, 16, 0.14);
+        }
+
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .faq-card.open .faq-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .faq-inner {
+            overflow: hidden;
+        }
+
+        .faq-body {
+            transform: translateY(8px);
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .faq-card.open .faq-body {
+            transform: translateY(0);
+        }
+
+        .faq-icon {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+        }
+
+        .faq-card.open .faq-icon {
+            transform: rotate(45deg);
+            color: var(--amber-deep);
+        }
+
+        /* ==================== 8. GPU SCROLL REVEAL & REDUCED MOTION ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .avatar-breath,
+            #avatar-eyes-blink,
+            .eq-bar {
+                animation: none !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D2C8B8;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--amber);
+        }
+    </style>
+</head>
+
+<body class="bg-paper text-charcoal selection:bg-amberbrand selection:text-white">
+
+    <!-- ==================== DESKTOP SCROLL-LINKED RIGHT-TO-CENTER MORPHING NAVBAR ==================== -->
+    <header id="morph-nav" class="hidden lg:flex opacity-0" aria-label="Primary Navigation">
+        <!-- Left Brand Badge (expands first during right-to-center scroll morph) -->
+        <a id="morph-nav-brand" href="#top" class="roll-trigger flex items-center gap-2.5 shrink-0"
+            style="max-width: 0px; opacity: 0; pointer-events: none;">
+            <span
+                class="w-8 h-8 rounded-full bg-amberbrand/15 border border-amberbrand/40 overflow-hidden flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 60 60" class="w-full h-full">
+                    <rect width="60" height="60" fill="#E79338" />
+                    <circle cx="30" cy="24" r="11" fill="#F0B589" />
+                    <path d="M18 22 C18 11, 42 11, 42 22 C41 16, 35 14, 28 15 C22 16, 19 19, 18 22 Z" fill="#141210" />
+                    <path d="M11 58 C11 41, 19 36, 30 36 C41 36, 49 41, 49 58 Z" fill="#141210" />
+                </svg>
+            </span>
+            <span class="roll-link font-sans font-bold text-sm text-charcoal tracking-tight pr-2">
+                <span class="roll-link-track">
+                    <span class="roll-link-primary">Shashi</span>
+                    <span class="roll-link-secondary">Shashi</span>
+                </span>
+            </span>
+        </a>
+
+        <!-- Center Nav Links Track with Sliding Active Pill & Individual Staggered Motion -->
+        <nav id="morph-nav-links"
+            class="flex items-center justify-between relative text-[13px] font-semibold text-charcoal flex-1">
+            <div id="nav-active-pill" style="opacity: 0;" aria-hidden="true"></div>
+            <a href="#about" data-section="about"
+                class="morph-nav-link roll-link relative z-10 px-3.5 py-1.5 rounded-full">
+                <span class="roll-link-track"><span class="roll-link-primary">About</span><span
+                        class="roll-link-secondary">About</span></span>
+            </a>
+            <a href="#work" data-section="work"
+                class="morph-nav-link roll-link relative z-10 px-3.5 py-1.5 rounded-full">
+                <span class="roll-link-track"><span class="roll-link-primary">Work</span><span
+                        class="roll-link-secondary">Work</span></span>
+            </a>
+            <a href="#services" data-section="services"
+                class="morph-nav-link roll-link relative z-10 px-3.5 py-1.5 rounded-full">
+                <span class="roll-link-track"><span class="roll-link-primary">Services</span><span
+                        class="roll-link-secondary">Services</span></span>
+            </a>
+            <a href="#contact" data-section="contact"
+                class="morph-nav-link roll-link relative z-10 px-3.5 py-1.5 rounded-full">
+                <span class="roll-link-track"><span class="roll-link-primary">Contact</span><span
+                        class="roll-link-secondary">Contact</span></span>
+            </a>
+        </nav>
+
+        <!-- Right CTA Pill (blooms in last during right-to-center scroll morph) -->
+        <div id="morph-nav-cta" class="shrink-0 flex items-center"
+            style="max-width: 0px; opacity: 0; pointer-events: none;">
+            <a href="#contact"
+                class="arrow-trigger roll-trigger ml-2 inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs font-semibold transition-colors duration-300">
+                <span class="roll-link roll-on-btn-dark">
+                    <span class="roll-link-track"><span class="roll-link-primary">Start a project</span><span
+                            class="roll-link-secondary">Start a project</span></span>
+                </span>
+                <span class="kinetic-arrow ka-right w-6 h-6 rounded-full bg-amberbrand text-white text-xs font-bold">
+                    <span class="ka-primary">→</span>
+                    <span class="ka-secondary">→</span>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE FLOATING PILL TOP BAR (< 1024px) ==================== -->
+    <header
+        class="lg:hidden fixed top-3.5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md rounded-full bg-white/92 backdrop-blur-xl border border-hairline shadow-[0_14px_34px_-14px_rgba(20,18,16,0.2)] px-3.5 py-2 flex items-center justify-between">
+        <a href="#top" class="roll-trigger flex items-center gap-2">
+            <span
+                class="w-7 h-7 rounded-full bg-amberbrand/15 border border-amberbrand/40 overflow-hidden flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 60 60" class="w-full h-full">
+                    <rect width="60" height="60" fill="#E79338" />
+                    <circle cx="30" cy="24" r="11" fill="#F0B589" />
+                    <path d="M18 22 C18 11, 42 11, 42 22 Z" fill="#141210" />
+                    <path d="M11 58 C11 41, 19 36, 30 36 C41 36, 49 41, 49 58 Z" fill="#141210" />
+                </svg>
+            </span>
+            <span class="font-sans font-bold text-sm text-charcoal">Shashi</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-charcoal text-white text-[11px] font-semibold">Start
+                a project</a>
+            <button id="mobile-menu-open" type="button" aria-label="Open menu"
+                class="p-2 rounded-full border border-hairline bg-paper text-charcoal cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer"
+        class="fixed inset-0 z-50 bg-paper hidden flex-col justify-between p-6 sm:p-10 transition-opacity duration-300 opacity-0"
+        aria-hidden="true">
+        <div class="flex items-center justify-between border-b border-hairline pb-4">
+            <span class="font-sans font-extrabold text-xl text-charcoal flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amberbrand"></span> Shashi
+            </span>
+            <button id="mobile-menu-close" type="button"
+                class="px-4 py-2 rounded-full border border-hairline bg-white meta-mono text-charcoal cursor-pointer">Close
+                ✕</button>
+        </div>
+        <nav class="flex flex-col gap-5 my-auto">
+            <a href="#about" class="mobile-nav-link roll-link editorial-serif text-5xl text-charcoal"><span
+                    class="roll-link-track"><span class="roll-link-primary">About</span><span
+                        class="roll-link-secondary">About</span></span></a>
+            <a href="#work" class="mobile-nav-link roll-link editorial-serif text-5xl text-charcoal"><span
+                    class="roll-link-track"><span class="roll-link-primary">Work (08)</span><span
+                        class="roll-link-secondary">Work (08)</span></span></a>
+            <a href="#services" class="mobile-nav-link roll-link editorial-serif text-5xl text-charcoal"><span
+                    class="roll-link-track"><span class="roll-link-primary">Services &amp; FAQ</span><span
+                        class="roll-link-secondary">Services &amp; FAQ</span></span></a>
+            <a href="#contact" class="mobile-nav-link roll-link editorial-serif text-5xl text-charcoal"><span
+                    class="roll-link-track"><span class="roll-link-primary">Contact</span><span
+                        class="roll-link-secondary">Contact</span></span></a>
+        </nav>
+        <div class="border-t border-hairline pt-5 flex items-center justify-between text-xs text-muted">
+            <span>Bihar, India · Worldwide</span>
+            <a href="https://github.com/hyperxshashi" target="_blank" rel="noopener noreferrer"
+                class="arrow-trigger roll-trigger inline-flex items-center gap-1 font-semibold text-amberdeep">
+                <span class="roll-link"><span class="roll-link-track"><span class="roll-link-primary">GitHub</span><span
+                            class="roll-link-secondary">GitHub</span></span></span>
+                <span class="kinetic-arrow ka-diag w-4 h-4"><span class="ka-primary">↗</span><span
+                        class="ka-secondary">↗</span></span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== 1. FRAMED SPLIT-PANEL HOMEPAGE HERO ==================== -->
+    <section id="top" class="pt-20 lg:pt-[14px] px-[14px] sm:px-[18px] pb-[14px] sm:pb-[18px] bg-paper">
+        <div id="hero-stage"
+            class="hero-amber-bg rounded-[28px] w-full lg:min-h-[calc(100vh-28px)] overflow-hidden p-3.5 sm:p-4 lg:p-5 flex flex-col lg:flex-row gap-5 lg:gap-4 relative shadow-[0_26px_64px_-28px_rgba(20,18,16,0.22)]">
+
+            <!-- LEFT MAIN GOLDEN-ORANGE STAGE (~65% width on desktop, overflow-hidden for clean flush clipping) -->
+            <div id="hero-orange-stage"
+                class="relative z-10 flex-1 lg:w-[65%] flex flex-col justify-between min-h-[540px] sm:min-h-[610px] lg:min-h-0 overflow-hidden rounded-[22px]">
+
+                <!-- Top-Left: Circular Illustrated Avatar Badge + Shashi Label -->
+                <div class="flex items-center justify-between relative z-30 px-2 sm:px-3 pt-1.5 sm:pt-2">
+                    <a href="#top" class="roll-trigger inline-flex items-center gap-2.5 group">
+                        <span
+                            class="w-9 h-9 rounded-full bg-white p-0.5 shadow-md overflow-hidden block group-hover:scale-105 transition-transform">
+                            <svg viewBox="0 0 60 60" class="w-full h-full rounded-full">
+                                <rect width="60" height="60" fill="#E79338" />
+                                <circle cx="30" cy="24" r="11" fill="#F0B589" />
+                                <path d="M18 22 C18 11, 42 11, 42 22 C41 16, 35 14, 28 15 C22 16, 19 19, 18 22 Z"
+                                    fill="#141210" />
+                                <path d="M11 58 C11 41, 19 36, 30 36 C41 36, 49 41, 49 58 Z" fill="#141210" />
+                            </svg>
+                        </span>
+                        <span
+                            class="roll-link roll-on-orange font-sans font-bold text-white text-base sm:text-lg tracking-tight drop-shadow-sm">
+                            <span class="roll-link-track">
+                                <span class="roll-link-primary">Shashi</span>
+                                <span class="roll-link-secondary">Shashi</span>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- MONUMENTAL "SHASHI" WORDMARK (EXACT 5PX GAP LEFT/RIGHT + EDITORIAL VERTICAL STRETCH) -->
+                <div
+                    class="relative my-auto w-full flex items-center justify-center select-none z-10 pointer-events-none">
+                    <div id="hero-wordmark-wrap" class="relative w-full flex items-center justify-center"
+                        style="padding: 0 5px;">
+                        <span
+                            class="font-mono text-[10px] sm:text-xs text-[#FDE6C4]/65 absolute -top-5 left-2 tracking-wider">&lt;h1&gt;</span>
+                        <span id="hero-shashi-wordmark"
+                            class="font-display text-white uppercase leading-[0.82] whitespace-nowrap inline-block text-center drop-shadow-[0_14px_34px_rgba(140,62,8,0.22)]"
+                            style="font-size: 160px; letter-spacing: -0.015em; transform: scaleY(1.26); transform-origin: center center;">
+                            SHASHI
+                        </span>
+                        <span
+                            class="font-mono text-[10px] sm:text-xs text-[#FDE6C4]/65 absolute -bottom-5 right-2 tracking-wider">&lt;/h1&gt;</span>
+                    </div>
+                </div>
+
+                <!-- FOREGROUND MOUSE-REACTIVE 3D ILLUSTRATED AVATAR (ANCHORED FLUSH TO BOTTOM: 0, ZERO GAP) -->
+                <div id="avatar-stage-3d"
+                    class="absolute inset-x-0 bottom-0 flex justify-center items-end z-20 pointer-events-none">
+                    <div id="avatar-tilt-root"
+                        class="w-[290px] sm:w-[370px] lg:w-[440px] xl:w-[485px] drop-shadow-[0_24px_36px_rgba(20,18,16,0.28)]"
+                        style="transform-style: preserve-3d; transform-origin: center bottom;">
+                        <div class="avatar-breath w-full">
+                            <!--
+                                CUSTOM 3D AVATAR DROP-IN SLOT:
+                                To swap in your own transparent 3D PNG avatar, uncomment the <img> below
+                                and add `hidden` to <svg id="hero-3d-svg">. Uploading a photo in About NEVER changes this.
+                                <img src="your-3d-avatar.png" alt="Shashi 3D Avatar" class="w-full h-auto block object-contain object-bottom select-none">
+                            -->
+                            <svg id="hero-3d-svg" viewBox="0 0 460 520" preserveAspectRatio="xMidYMax meet" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+                                <defs>
+                                    <linearGradient id="skinMain" x1="165" y1="100" x2="295" y2="305"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F1B78D" />
+                                        <stop offset="55%" stop-color="#D89166" />
+                                        <stop offset="100%" stop-color="#B86D43" />
+                                    </linearGradient>
+                                    <linearGradient id="skinRim" x1="150" y1="125" x2="225" y2="240"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFD8B5" stop-opacity="0.7" />
+                                        <stop offset="100%" stop-color="#FFD8B5" stop-opacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="jacketBase" x1="60" y1="320" x2="400" y2="520"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#272320" />
+                                        <stop offset="55%" stop-color="#141210" />
+                                        <stop offset="100%" stop-color="#090807" />
+                                    </linearGradient>
+                                    <linearGradient id="jacketCollar" x1="165" y1="310" x2="295" y2="455"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#3C3631" />
+                                        <stop offset="100%" stop-color="#181513" />
+                                    </linearGradient>
+                                    <linearGradient id="hairGrad" x1="155" y1="50" x2="315" y2="175"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#2B2622" />
+                                        <stop offset="50%" stop-color="#141210" />
+                                        <stop offset="100%" stop-color="#0A0908" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- LAYER 1: SHOULDERS & MATTE-BLACK JACKET (EXTENDS ALL THE WAY TO y=520 FLUSH) -->
+                                <g id="avatar-layer-shoulders">
+                                    <path d="M186 254 L186 340 C186 360, 274 360, 274 340 L274 254 Z" fill="#B87148" />
+                                    <path d="M186 266 C208 292, 248 296, 274 274 L274 304 C244 320, 206 308, 186 290 Z"
+                                        fill="#8C4E2E" opacity="0.6" />
+                                    <!-- Broad Tailored Shoulders extending to bottom y=520 -->
+                                    <path d="M16 520 C30 404, 102 350, 178 326 L282 326 C358 350, 430 404, 444 520 Z"
+                                        fill="url(#jacketBase)" />
+                                    <!-- Structured Collar & Lapels -->
+                                    <path d="M172 316 L132 354 L204 520 L230 520 L194 346 Z"
+                                        fill="url(#jacketCollar)" />
+                                    <path d="M288 316 L328 354 L256 520 L230 520 L266 346 Z"
+                                        fill="url(#jacketCollar)" />
+                                    <!-- Warm Golden Rim Light on Left Shoulder -->
+                                    <path d="M36 512 C52 414, 108 364, 166 336" stroke="#F8BA77" stroke-opacity="0.38"
+                                        stroke-width="3.5" stroke-linecap="round" />
+                                    <!-- Inner Crewneck -->
+                                    <path d="M192 336 L230 398 L268 336 C248 349, 212 349, 192 336 Z" fill="#1D1917" />
+                                </g>
+
+                                <!-- LAYER 2: HEAD & STRAIGHT LEFT-PART HAIR -->
+                                <g id="avatar-layer-head">
+                                    <!-- Left Ear -->
+                                    <path d="M150 194 C135 192, 130 214, 138 232 C143 242, 154 246, 161 239 Z"
+                                        fill="#C78056" />
+                                    <path d="M148 206 C143 211, 143 222, 150 228" stroke="#965634" stroke-width="2.6"
+                                        stroke-linecap="round" />
+                                    <!-- Face Base -->
+                                    <path
+                                        d="M155 152 C155 92, 294 92, 300 156 C305 204, 298 242, 282 268 C266 292, 240 304, 218 302 C188 299, 162 274, 157 236 Z"
+                                        fill="url(#skinMain)" />
+                                    <!-- 3D Cel-Shaded Rim & Cheek Planes -->
+                                    <path
+                                        d="M158 156 C158 112, 204 100, 226 102 C188 116, 171 144, 171 204 C171 242, 184 272, 208 292 C182 282, 160 256, 157 226 Z"
+                                        fill="url(#skinRim)" />
+                                    <ellipse cx="199" cy="218" rx="22" ry="12" fill="#F6C19D" opacity="0.45" />
+                                    <ellipse cx="275" cy="212" rx="15" ry="10" fill="#F6C19D" opacity="0.32" />
+
+                                    <!-- Straight Dark Hair with Clean Left Side Part -->
+                                    <path
+                                        d="M148 196 C138 150, 146 92, 190 66 C230 44, 290 54, 314 96 C326 118, 324 150, 307 174 C305 145, 294 123, 272 114 C242 103, 204 116, 182 134 C171 143, 162 170, 160 196 Z"
+                                        fill="url(#hairGrad)" />
+                                    <path
+                                        d="M184 80 C218 66, 266 71, 302 105 C278 92, 234 92, 194 114 C178 123, 166 138, 158 156 C158 123, 166 94, 184 80 Z"
+                                        fill="#2A2420" />
+                                    <path d="M206 82 C236 74, 264 79, 284 92" stroke="#5A4D44" stroke-width="4.5"
+                                        stroke-linecap="round" opacity="0.72" />
+                                </g>
+
+                                <!-- LAYER 3: FACIAL FEATURES + LIVE MOUSE-TRACKING BLINKING EYES -->
+                                <g id="avatar-layer-face">
+                                    <!-- Eyebrows -->
+                                    <path d="M191 168 C204 161, 222 161, 233 167" stroke="#141210" stroke-width="7"
+                                        stroke-linecap="round" />
+                                    <path d="M255 165 C268 159, 284 160, 293 166" stroke="#141210" stroke-width="6.5"
+                                        stroke-linecap="round" />
+
+                                    <!-- Blinking Eye Group -->
+                                    <g id="avatar-eyes-blink">
+                                        <!-- Left Eye Sclera -->
+                                        <path d="M195 186 C204 178, 220 178, 229 186 C220 193, 204 193, 195 186 Z"
+                                            fill="#FFFFFF" />
+                                        <!-- Right Eye Sclera -->
+                                        <path d="M257 184 C266 177, 280 177, 288 184 C280 191, 266 191, 257 184 Z"
+                                            fill="#FFFFFF" />
+
+                                        <!-- Live Mouse-Tracking Pupils + Specular Highlights -->
+                                        <g id="avatar-pupils">
+                                            <circle cx="214" cy="185.5" r="5.3" fill="#141210" />
+                                            <circle cx="216" cy="183.5" r="1.8" fill="#FFFFFF" />
+                                            <circle cx="274" cy="183.5" r="5" fill="#141210" />
+                                            <circle cx="275.8" cy="181.5" r="1.6" fill="#FFFFFF" />
+                                        </g>
+
+                                        <!-- Upper Eyelid Lines -->
+                                        <path d="M193 185 C203 176, 221 176, 231 185" stroke="#141210"
+                                            stroke-width="3.2" stroke-linecap="round" />
+                                        <path d="M255 183 C265 175, 281 175, 290 183" stroke="#141210" stroke-width="3"
+                                            stroke-linecap="round" />
+                                    </g>
+
+                                    <!-- Nose -->
+                                    <path d="M244 179 L253 219 C254 226, 246 230, 238 227" stroke="#A15D38"
+                                        stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M235 227 C241 232, 250 232, 254 226" fill="#9A5633" opacity="0.35" />
+
+                                    <!-- Confident Smile -->
+                                    <path d="M215 250 C231 258, 251 257, 263 248" stroke="#763B22" stroke-width="3.5"
+                                        stroke-linecap="round" />
+                                    <path d="M226 259 C236 263, 246 262, 253 258" stroke="#B66E49" stroke-width="2.2"
+                                        stroke-linecap="round" opacity="0.65" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtle Bottom Readability Gradient + Bottom-Left Overlay CTA -->
+                <div
+                    class="relative z-30 space-y-4 px-2 sm:px-4 pb-2.5 sm:pb-3.5 pt-24 sm:pt-28 lg:pt-0 bg-gradient-to-t from-[#CE6D1C]/65 via-transparent to-transparent lg:bg-none">
+                    <div
+                        class="flex items-center gap-2.5 text-white/95 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase drop-shadow-sm">
+                        <span class="w-4 h-[1.5px] bg-white/90"></span>
+                        <span>Full-Stack Web Developer &amp; UI Designer</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+                        <a href="#work"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white text-charcoal font-bold text-xs sm:text-sm shadow-[0_14px_30px_-10px_rgba(20,18,16,0.28)] hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300">
+                            <span class="roll-link roll-on-btn-white">
+                                <span class="roll-link-track"><span class="roll-link-primary">View my work</span><span
+                                        class="roll-link-secondary">View my work</span></span>
+                            </span>
+                            <span
+                                class="kinetic-arrow ka-right w-8 h-8 rounded-full bg-amberbrand text-white text-sm font-bold">
+                                <span class="ka-primary">→</span>
+                                <span class="ka-secondary">→</span>
+                            </span>
+                        </a>
+
+                        <a href="#contact"
+                            class="roll-trigger inline-flex items-center px-5 py-2.5 rounded-full bg-white/18 hover:bg-white/28 backdrop-blur-md border border-white/35 text-white font-semibold text-xs sm:text-sm transition-colors">
+                            <span class="roll-link roll-on-orange">
+                                <span class="roll-link-track"><span class="roll-link-primary">Get in touch</span><span
+                                        class="roll-link-secondary">Get in touch</span></span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT FLOATING CRISP WHITE PANEL (~35% width, NO Résumé / NO Download CV) -->
+            <aside
+                class="relative z-30 w-full lg:w-[35%] lg:min-w-[340px] xl:min-w-[380px] bg-white rounded-[22px] p-6 sm:p-7 flex flex-col justify-between gap-7 shadow-[0_18px_44px_-20px_rgba(20,18,16,0.22)]">
+
+                <!-- DEDICATED RIGHT-SIDE ANCHOR SLOT FOR #morph-nav AT scrollY = 0 -->
+                <div id="hero-nav-anchor" class="hidden lg:block w-full h-[44px] border-b border-hairline/80 pb-2"
+                    aria-hidden="true"></div>
+
+                <!-- Middle: Crisp Editorial Intro -->
+                <div class="space-y-6 my-auto py-2">
+                    <h1 class="font-sans font-semibold text-charcoal tracking-[-0.025em] leading-[1.22]"
+                        style="font-size: clamp(1.65rem, 2.3vw, 2.25rem);">
+                        Hi, I’m <span class="text-amberdeep">Shashi.</span> I build <span class="text-amberdeep">fast,
+                            modern</span> websites for brands, founders and creators.
+                    </h1>
+
+                    <ul class="space-y-2.5 text-xs sm:text-[13px] text-muted font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amberbrand shrink-0"></span>
+                            <span>Clean, accessible code</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amberbrand shrink-0"></span>
+                            <span>Buttery-smooth motion</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amberbrand shrink-0"></span>
+                            <span>Responsive on every screen</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Bottom: Clean Warm Alabaster Availability Card + Live IST Clock + Start a project Pill -->
+                <div class="bg-[#F7F5F0] rounded-[18px] p-5 border border-[#EAE5DC] space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span
+                            class="font-mono text-[10px] font-semibold tracking-[0.12em] uppercase text-amberdeep flex items-center gap-2">
+                            <span class="relative flex h-2 w-2 shrink-0">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldlive opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldlive"></span>
+                            </span>
+                            <span>AVAILABLE FOR WORK</span>
+                        </span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums"><span
+                                id="ist-clock-hero">00:00:00</span> IST</span>
+                    </div>
+
+                    <p class="text-xs font-medium text-charcoal leading-relaxed">
+                        Freelance &amp; collaborations · India &amp; worldwide
+                    </p>
+
+                    <a href="#contact"
+                        class="arrow-trigger roll-trigger w-full flex items-center justify-between pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-[13px] font-semibold transition-colors duration-300">
+                        <span class="roll-link roll-on-btn-dark">
+                            <span class="roll-link-track"><span class="roll-link-primary">Start a project</span><span
+                                    class="roll-link-secondary">Start a project</span></span>
+                        </span>
+                        <span
+                            class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
+                            <span class="ka-primary">→</span>
+                            <span class="ka-secondary">→</span>
+                        </span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Hidden File Input STRICTLY for About Section Portrait ONLY -->
+    <input id="about-portrait-input" type="file" accept="image/*" class="hidden">
+
+    <!-- ==================== EDITORIAL MANIFESTO & TECH STRIP ==================== -->
+    <section class="py-16 sm:py-24 px-5 sm:px-6 lg:px-10 border-b border-hairline">
+        <div class="max-w-7xl mx-auto space-y-10 reveal">
+            <blockquote
+                class="editorial-serif text-3xl sm:text-5xl lg:text-[3.7rem] text-charcoal max-w-4xl leading-[1.08]">
+                “A website is the first meeting with most of your visitors. <em class="italic text-amberdeep">I make
+                    sure it goes well.</em>”
+            </blockquote>
+
+            <div class="flex flex-wrap gap-2.5">
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">React</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">Vite</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">Tailwind
+                    CSS</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">JavaScript</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">Python</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">HTML
+                    / CSS</span>
+                <span
+                    class="px-4 py-2 rounded-full bg-white border border-hairline text-xs font-semibold text-charcoal hover:-translate-y-0.5 hover:bg-amberbrand hover:text-white hover:border-amberbrand transition-all duration-300 cursor-default shadow-sm">UI
+                    Craft</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 01 / ABOUT SECTION (50/50 SPLIT — BEFORE WORK) ==================== -->
+    <section id="about" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                <!-- LEFT HALF: Warm Golden-Orange Framed Portrait with Crop Marks (Isolated Upload) -->
+                <div class="reveal">
+                    <div
+                        class="relative max-w-md mx-auto lg:mx-0 w-full aspect-[4/5] max-h-[520px] rounded-[26px] hero-amber-bg overflow-hidden shadow-xl">
+                        <!-- Subtle Editorial Corner Crop Marks -->
+                        <span
+                            class="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-white/55 z-30 pointer-events-none"></span>
+                        <span
+                            class="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-white/55 z-30 pointer-events-none"></span>
+                        <span
+                            class="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-white/55 z-30 pointer-events-none"></span>
+                        <span
+                            class="absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-white/55 z-30 pointer-events-none"></span>
+
+                        <div
+                            class="absolute top-5 left-5 z-30 px-3 py-1.5 rounded-full bg-charcoal/80 backdrop-blur-md text-white font-mono text-[10px] tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldlive"></span>
+                            <span>Bihar, IN · <span id="ist-clock-about" class="tabular-nums">00:00:00</span> IST</span>
+                        </div>
+
+                        <label for="about-portrait-input"
+                            class="absolute top-5 right-5 z-30 px-3.5 py-1.5 rounded-full bg-white text-charcoal hover:bg-charcoal hover:text-white font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-md">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+                            </svg>
+                            <span>Upload Photo</span>
+                        </label>
+
+                        <!-- Default Editorial Visual in About -->
+                        <div id="about-portrait-placeholder"
+                            class="w-full h-full flex items-end justify-center pt-12 relative z-10">
+                            <svg viewBox="0 0 360 390" class="w-full h-full" fill="none">
+                                <text x="180" y="138" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.22"
+                                    font-family="Anton, sans-serif" font-size="112" letter-spacing="2">SHASHI</text>
+                                <path d="M148 210 L148 276 C148 292, 212 292, 212 276 L212 210 Z" fill="#B9734B" />
+                                <path d="M36 390 C46 318, 92 284, 144 266 L216 266 C268 284, 314 318, 324 390 Z"
+                                    fill="#141210" />
+                                <path d="M140 264 L118 288 L164 390 L180 390 L156 286 Z" fill="#2A2521" />
+                                <path d="M220 264 L242 288 L196 390 L180 390 L204 286 Z" fill="#2A2521" />
+                                <path
+                                    d="M126 126 C126 82, 234 82, 238 128 C242 162, 236 196, 224 216 C212 234, 192 242, 174 240 C150 238, 130 218, 126 188 Z"
+                                    fill="#E0A178" />
+                                <path
+                                    d="M120 156 C114 120, 120 76, 154 58 C184 42, 230 48, 248 80 C258 98, 256 124, 244 140 C242 118, 232 100, 214 94 C192 86, 162 96, 146 110 C138 118, 130 138, 128 158 Z"
+                                    fill="#141210" />
+                                <circle cx="168" cy="152" r="4" fill="#141210" />
+                                <circle cx="212" cy="150" r="3.8" fill="#141210" />
+                                <path d="M168 202 C180 208, 196 207, 206 200" stroke="#7A3E24" stroke-width="2.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <!-- Uploaded Photo (STRICTLY isolated to About section) -->
+                        <img id="about-uploaded-photo"
+                            class="hidden absolute inset-0 w-full h-full object-cover object-center z-20"
+                            alt="Shashi About Portrait">
+
+                        <div
+                            class="absolute inset-x-0 bottom-0 z-30 px-5 py-4 bg-charcoal/90 backdrop-blur-md text-white flex items-center justify-between">
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold">Shashi (@hyperxshashi)</p>
+                                <p class="font-mono text-[10px] text-white/65">Full-Stack Web Developer &amp; UI
+                                    Designer</p>
+                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-full bg-amberbrand/20 border border-amberbrand/40 font-mono text-[10px] text-amberbrand">INDIA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT HALF: Story, Philosophy & 2x2 Focus Grid -->
+                <div class="space-y-8 reveal">
+                    <div class="space-y-4">
+                        <span class="meta-mono text-amberdeep block">01 / ABOUT</span>
+                        <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04]">
+                            I care about the details <em class="italic text-amberdeep">nobody notices</em> until they’re
+                            wrong.
+                        </h2>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            I’m <strong class="text-charcoal font-semibold">Shashi</strong>—a self-driven web developer
+                            and interface designer based in Bihar, India. I turn blank screens into crisp,
+                            high-converting websites and tactile interactive apps using React, Vite, Tailwind CSS,
+                            JavaScript, and Python.
+                        </p>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            Every project starts with real structure, expressive typography, and purposeful
+                            micro-motion—so your site feels unmistakably original, loads instantaneously, and works
+                            effortlessly on phones and wide monitors alike.
+                        </p>
+                    </div>
+
+                    <!-- 2x2 Focus Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-paper border border-hairline">
+                            <span class="meta-mono text-amberdeep block mb-1" style="font-size: 10px;">01 · Visual
+                                Craft</span>
+                            <p class="text-xs sm:text-[13px] text-charcoal font-semibold">Editorial Typography &amp;
+                                Layout</p>
+                            <p class="text-xs text-muted mt-1">Bespoke hierarchy built from scratch—never recycled
+                                templates.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-paper border border-hairline">
+                            <span class="meta-mono text-amberdeep block mb-1" style="font-size: 10px;">02 ·
+                                Engineering</span>
+                            <p class="text-xs sm:text-[13px] text-charcoal font-semibold">Fast, Clean Custom Code</p>
+                            <p class="text-xs text-muted mt-1">Lightweight semantic builds tuned for crisp 60fps
+                                smoothness.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-paper border border-hairline">
+                            <span class="meta-mono text-amberdeep block mb-1" style="font-size: 10px;">03 ·
+                                Interaction</span>
+                            <p class="text-xs sm:text-[13px] text-charcoal font-semibold">Tactile Micro-Animations</p>
+                            <p class="text-xs text-muted mt-1">Scroll choreography, smooth physics, and delightful hover
+                                states.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-paper border border-hairline">
+                            <span class="meta-mono text-amberdeep block mb-1" style="font-size: 10px;">04 ·
+                                Reliability</span>
+                            <p class="text-xs sm:text-[13px] text-charcoal font-semibold">Mobile-First &amp; Launch
+                                Ready</p>
+                            <p class="text-xs text-muted mt-1">Responsive across every breakpoint with calm, end-to-end
+                                delivery.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#work"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors duration-300">
+                            <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Explore selected work</span><span
+                                        class="roll-link-secondary">Explore selected work</span></span></span>
+                            <span
+                                class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                <span class="ka-primary">→</span>
+                                <span class="ka-secondary">→</span>
+                            </span>
+                        </a>
+                        <a href="https://github.com/hyperxshashi" target="_blank" rel="noopener noreferrer"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-charcoal hover:text-amberdeep transition-colors">
+                            <span class="roll-link"><span class="roll-link-track"><span
+                                        class="roll-link-primary">github.com/hyperxshashi</span><span
+                                        class="roll-link-secondary">github.com/hyperxshashi</span></span></span>
+                            <span class="kinetic-arrow ka-diag w-4 h-4 text-amberdeep"><span
+                                    class="ka-primary">↗</span><span class="ka-secondary">↗</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 02 / SELECTED WORK (CURATED SCROLL-STACKING CARD DECK) ==================== -->
+    <section id="work" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-paper border-t border-hairline">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header + Category Filters -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 reveal">
+                <div class="space-y-3">
+                    <span class="meta-mono text-amberdeep block">02 / SELECTED WORK</span>
+                    <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04]">
+                        Curated projects, <em class="italic text-amberdeep">built to stack.</em>
+                    </h2>
+                    <p class="text-sm sm:text-[15px] text-muted max-w-xl">
+                        Scroll smoothly to watch each build layer into the deck. Click any project card to open its full
+                        breakdown and tech stack.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="All"
+                        class="work-filter-btn px-4 py-2 rounded-full border border-amberbrand bg-amberbrand text-white text-xs font-semibold cursor-pointer transition-colors">All
+                        (08)</button>
+                    <button type="button" data-filter="E-Commerce"
+                        class="work-filter-btn px-4 py-2 rounded-full border border-hairline bg-white text-muted hover:text-charcoal text-xs font-semibold cursor-pointer transition-colors">E-Commerce</button>
+                    <button type="button" data-filter="Web App"
+                        class="work-filter-btn px-4 py-2 rounded-full border border-hairline bg-white text-muted hover:text-charcoal text-xs font-semibold cursor-pointer transition-colors">Web
+                        App</button>
+                    <button type="button" data-filter="Design"
+                        class="work-filter-btn px-4 py-2 rounded-full border border-hairline bg-white text-muted hover:text-charcoal text-xs font-semibold cursor-pointer transition-colors">Design
+                        &amp; Tools</button>
+                </div>
+            </div>
+
+            <!-- Stacking Deck Container (populated dynamically via JS) -->
+            <div id="work-stack-deck" class="relative pb-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 03 / SERVICES & STICKY-LEFT 12-QUESTION FAQ ==================== -->
+    <section id="services" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-white border-t border-hairline">
+        <div class="max-w-7xl mx-auto space-y-24 sm:space-y-32">
+
+            <!-- SUB-BAND A: FIVE THINGS I DO WELL (STICKY LEFT WAITING WHILE RIGHT SCROLLS 01 → 05) -->
+            <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-16 items-start">
+                <!-- Left Sticky Column -->
+                <div class="lg:sticky lg:top-[112px] space-y-7">
+                    <div>
+                        <span class="meta-mono text-amberdeep block mb-2.5">03 / SERVICES</span>
+                        <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04]">
+                            Five things I <em class="italic text-amberdeep">do well.</em>
+                        </h2>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed mt-4 max-w-md">
+                            One dedicated builder from the first sketch to launch day and beyond—combining visual craft,
+                            fast custom engineering, and calm communication.
+                        </p>
+                    </div>
+
+                    <!-- Live Scroll Progress Service Counter (01 / 05) -->
+                    <div class="p-5 rounded-2xl bg-paper border border-hairline max-w-sm space-y-3">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-muted uppercase tracking-wider">Active Focus</span>
+                            <span class="font-bold text-charcoal tabular-nums"><span id="active-service-num"
+                                    class="text-amberdeep">01</span> <span class="text-muted/60">/ 05</span></span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+                            <div id="active-service-rail"
+                                class="h-full bg-amberbrand rounded-full transition-all duration-300 ease-out"
+                                style="width: 20%;"></div>
+                        </div>
+                        <p id="active-service-label" class="text-xs font-semibold text-charcoal">Web Design</p>
+                    </div>
+
+                    <div>
+                        <a href="#contact"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors duration-300">
+                            <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Start a project</span><span
+                                        class="roll-link-secondary">Start a project</span></span></span>
+                            <span
+                                class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                <span class="ka-primary">→</span>
+                                <span class="ka-secondary">→</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Scrolling Column: 5 Bilingual Service Cards -->
+                <div id="services-scroll-list" class="space-y-5"></div>
+            </div>
+
+            <!-- Hairline Divider -->
+            <div class="border-t border-hairline"></div>
+
+            <!-- SUB-BAND B: SERVICE QUESTIONS, ANSWERED (STICKY LEFT WAITING WHILE RIGHT SCROLLS Q1 → Q12) -->
+            <div id="faq"
+                class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-16 items-start">
+
+                <!-- Left Sticky Column (waits calmly while Right scrolls Q01 → Q12) -->
+                <div class="lg:sticky lg:top-[112px] space-y-7">
+                    <div>
+                        <span class="meta-mono text-amberdeep block mb-2.5">SERVICES FAQ</span>
+                        <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04]">
+                            Questions, <em class="italic text-amberdeep">answered.</em>
+                        </h2>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed mt-4 max-w-md">
+                            Still deciding what fits your idea? Scroll through the common questions or send a quick
+                            message and I’ll reply with an honest recommendation.
+                        </p>
+                    </div>
+
+                    <!-- Live Scroll Progress Question Counter (READING 01 / 12 + vertical golden-orange progress bar) -->
+                    <div class="flex items-stretch gap-4 p-5 rounded-2xl bg-paper border border-hairline max-w-sm">
+                        <div class="w-1.5 rounded-full bg-hairline overflow-hidden relative shrink-0">
+                            <div id="faq-vertical-rail"
+                                class="w-full bg-amberbrand rounded-full transition-all duration-300 ease-out"
+                                style="height: 8.33%;"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="font-mono text-[10px] text-muted uppercase tracking-widest block">Reading
+                                Progress</span>
+                            <div class="font-mono text-lg font-bold text-charcoal tabular-nums">
+                                READING <span id="active-faq-num" class="text-amberdeep">01</span> <span
+                                    class="text-muted/60">/ 12</span>
+                            </div>
+                            <p class="text-[11px] text-muted">Scroll the right column to explore all 12 answers.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="#contact"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors duration-300">
+                            <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Write to me</span><span
+                                        class="roll-link-secondary">Write to me</span></span></span>
+                            <span
+                                class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                <span class="ka-primary">→</span>
+                                <span class="ka-secondary">→</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Scrolling Column: 12 Rich Service-Related Accordion Cards -->
+                <div id="faq-accordion" class="space-y-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 04 / DEDICATED FRAMED CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-24 px-[14px] sm:px-[18px] bg-paper border-t border-hairline">
+        <div class="max-w-7xl mx-auto">
+            <!-- Framed Golden-Orange Cover with Crisp Outer Border & Inner Hairline Ring -->
+            <div
+                class="hero-amber-bg rounded-[28px] border-2 border-charcoal/15 ring-1 ring-white/25 ring-inset p-6 sm:p-10 lg:p-14 text-white overflow-hidden relative shadow-[0_28px_68px_-28px_rgba(20,18,16,0.25)] reveal">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                    <!-- LEFT SIDE: Substantial Intro, What to Expect, Write to Me & Direct Email Card -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
+                        <div class="space-y-5">
+                            <div
+                                class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal/25 backdrop-blur-md border border-white/25">
+                                <span class="relative flex h-2 w-2">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldlive opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldlive"></span>
+                                </span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-white">04 / CONTACT
+                                    · AVAILABLE FOR PROJECTS</span>
+                            </div>
+
+                            <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-[3.6rem] text-white leading-[1.04]">
+                                Let’s build something <em class="italic text-[#FFF3E0]">people remember.</em>
+                            </h2>
+
+                            <p class="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-lg">
+                                Whether you’re launching a new brand, rebuilding an outdated site, or shipping an
+                                interactive web app, tell me what you’re aiming for. I read every message myself and
+                                reply within 24 hours with a clear plan—no agencies, no middlemen.
+                            </p>
+                        </div>
+
+                        <!-- What to Expect List -->
+                        <div class="space-y-3.5 border-y border-white/20 py-6">
+                            <div class="flex items-start gap-3.5">
+                                <span
+                                    class="w-6 h-6 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5">01</span>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Direct 1-on-1 craft</p>
+                                    <p class="text-xs text-white/80 mt-0.5">You talk directly with the designer &amp;
+                                        developer building your site.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <span
+                                    class="w-6 h-6 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5">02</span>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Fast, responsive builds</p>
+                                    <p class="text-xs text-white/80 mt-0.5">Engineered for speed, clarity, and smooth
+                                        motion on every screen.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <span
+                                    class="w-6 h-6 rounded-full bg-white/15 border border-white/25 flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5">03</span>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Transparent scope</p>
+                                    <p class="text-xs text-white/80 mt-0.5">Honest timelines and clear milestones before
+                                        a single pixel moves.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Write to Me & Direct Email Card (Shifted to Left Side) -->
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button id="focus-contact-form-btn" type="button"
+                                    class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-charcoal hover:bg-white hover:text-charcoal text-white text-xs sm:text-sm font-semibold transition-colors duration-300 cursor-pointer shadow-lg">
+                                    <span class="roll-link roll-on-btn-dark">
+                                        <span class="roll-link-track"><span class="roll-link-primary">Write to
+                                                me</span><span class="roll-link-secondary">Write to me</span></span>
+                                    </span>
+                                    <span
+                                        class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                        <span class="ka-primary">→</span>
+                                        <span class="ka-secondary">→</span>
+                                    </span>
+                                </button>
+                                <a href="mailto:shashi@hyperxshashi.dev"
+                                    class="roll-trigger inline-flex items-center px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold transition-colors">
+                                    <span class="roll-link roll-on-orange">
+                                        <span class="roll-link-track"><span class="roll-link-primary">Open mail
+                                                app</span><span class="roll-link-secondary">Open mail app</span></span>
+                                    </span>
+                                </a>
+                            </div>
+
+                            <!-- Direct Email & Location Card -->
+                            <div
+                                class="rounded-[20px] bg-charcoal/25 backdrop-blur-md border border-white/25 p-5 space-y-3.5">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <span
+                                            class="font-mono text-[10px] uppercase tracking-widest text-white/70 block">Direct
+                                            Email</span>
+                                        <a href="mailto:shashi@hyperxshashi.dev"
+                                            class="font-mono text-sm sm:text-base font-semibold text-white hover:text-[#FFF3E0] transition-colors">shashi@hyperxshashi.dev</a>
+                                    </div>
+                                    <button type="button"
+                                        class="copy-email-trigger roll-trigger px-4 py-2 rounded-full bg-white text-charcoal hover:bg-charcoal hover:text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer shadow-sm">
+                                        <span class="roll-link roll-on-btn-white">
+                                            <span class="roll-link-track"><span class="roll-link-primary">Copy
+                                                    email</span><span class="roll-link-secondary">Copy
+                                                    email</span></span>
+                                        </span>
+                                    </button>
+                                </div>
+                                <div
+                                    class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-white/85">
+                                    <a href="https://github.com/hyperxshashi" target="_blank" rel="noopener noreferrer"
+                                        class="arrow-trigger roll-trigger inline-flex items-center gap-1 font-medium">
+                                        <span class="roll-link roll-on-orange"><span class="roll-link-track"><span
+                                                    class="roll-link-primary">github.com/hyperxshashi</span><span
+                                                    class="roll-link-secondary">github.com/hyperxshashi</span></span></span>
+                                        <span class="kinetic-arrow ka-diag w-3.5 h-3.5"><span
+                                                class="ka-primary">↗</span><span class="ka-secondary">↗</span></span>
+                                    </a>
+                                    <span class="font-mono text-[10px] text-white/75">Asthawan, Bihar · Working
+                                        worldwide</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE: Elevated Crisp White Contact Form Card -->
+                    <div class="lg:col-span-6">
+                        <div
+                            class="bg-white text-charcoal rounded-[22px] border border-charcoal/10 p-6 sm:p-8 shadow-2xl">
+                            <div class="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-hairline">
+                                <div>
+                                    <h3 class="editorial-serif text-3xl text-charcoal leading-none">Send a project brief
+                                    </h3>
+                                    <p class="text-xs text-muted mt-1">Share a few details and I’ll get back to you
+                                        promptly.</p>
+                                </div>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-paper border border-hairline font-mono text-[10px] text-amberdeep font-semibold shrink-0">~24h
+                                    reply</span>
+                            </div>
+
+                            <!-- Interactive Form -->
+                            <form id="contact-form" class="space-y-4" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div class="space-y-1.5">
+                                        <label for="c-name"
+                                            class="font-mono text-[10px] uppercase tracking-wider text-muted block">Your
+                                            Name</label>
+                                        <input id="c-name" type="text" required placeholder="e.g. Aarav Mehta"
+                                            class="w-full px-4 py-2.5 rounded-xl bg-paper border border-hairline focus:border-amberbrand text-xs sm:text-sm text-charcoal placeholder-muted/60 focus:outline-none transition-colors">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label for="c-email"
+                                            class="font-mono text-[10px] uppercase tracking-wider text-muted block">Email
+                                            Address</label>
+                                        <input id="c-email" type="email" required placeholder="you@domain.com"
+                                            class="w-full px-4 py-2.5 rounded-xl bg-paper border border-hairline focus:border-amberbrand text-xs sm:text-sm text-charcoal placeholder-muted/60 focus:outline-none transition-colors">
+                                    </div>
+                                </div>
+
+                                <!-- Project Type Pills -->
+                                <div class="space-y-2">
+                                    <span
+                                        class="font-mono text-[10px] uppercase tracking-wider text-muted block">Project
+                                        Type</span>
+                                    <div class="flex flex-wrap gap-2" id="project-type-pills">
+                                        <button type="button" data-type="Portfolio"
+                                            class="type-pill px-3.5 py-1.5 rounded-full border border-amberbrand bg-amberbrand text-white text-[11px] font-semibold cursor-pointer transition-colors">Portfolio</button>
+                                        <button type="button" data-type="Brand Website"
+                                            class="type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-muted hover:text-charcoal text-[11px] font-semibold cursor-pointer transition-colors">Brand
+                                            Website</button>
+                                        <button type="button" data-type="E-Commerce"
+                                            class="type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-muted hover:text-charcoal text-[11px] font-semibold cursor-pointer transition-colors">E-Commerce</button>
+                                        <button type="button" data-type="Web App"
+                                            class="type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-muted hover:text-charcoal text-[11px] font-semibold cursor-pointer transition-colors">Web
+                                            App</button>
+                                        <button type="button" data-type="UI Redesign"
+                                            class="type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-muted hover:text-charcoal text-[11px] font-semibold cursor-pointer transition-colors">UI
+                                            Redesign</button>
+                                    </div>
+                                </div>
+
+                                <!-- Budget / Scope Selector -->
+                                <div class="space-y-1.5">
+                                    <label for="c-budget"
+                                        class="font-mono text-[10px] uppercase tracking-wider text-muted block">Estimated
+                                        Scope / Budget</label>
+                                    <select id="c-budget"
+                                        class="w-full px-4 py-2.5 rounded-xl bg-paper border border-hairline focus:border-amberbrand text-xs sm:text-sm text-charcoal focus:outline-none transition-colors cursor-pointer">
+                                        <option value="Starter Landing / Portfolio">Starter Landing / Portfolio</option>
+                                        <option value="Custom Brand Website">Custom Brand Website</option>
+                                        <option value="E-Commerce Storefront">E-Commerce Storefront</option>
+                                        <option value="Full-Stack Web App / Custom">Full-Stack Web App / Custom</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="c-brief"
+                                        class="font-mono text-[10px] uppercase tracking-wider text-muted block">Project
+                                        Details</label>
+                                    <textarea id="c-brief" rows="3" required
+                                        placeholder="Tell me about your goals, timeline, and any references you like..."
+                                        class="w-full px-4 py-2.5 rounded-xl bg-paper border border-hairline focus:border-amberbrand text-xs sm:text-sm text-charcoal placeholder-muted/60 focus:outline-none transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit"
+                                    class="arrow-trigger roll-trigger w-full flex items-center justify-between pl-6 pr-2.5 py-2.5 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
+                                    <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span
+                                                class="roll-link-primary">Send message</span><span
+                                                class="roll-link-secondary">Send message</span></span></span>
+                                    <span
+                                        class="kinetic-arrow ka-right w-8 h-8 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                        <span class="ka-primary">→</span>
+                                        <span class="ka-secondary">→</span>
+                                    </span>
+                                </button>
+                            </form>
+
+                            <!-- Inline Animated Success Confirmation State -->
+                            <div id="contact-success-state" class="hidden py-10 text-center space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-emeraldlive/15 text-emeraldlive flex items-center justify-center mx-auto text-xl font-bold">
+                                    ✓</div>
+                                <div class="space-y-1.5">
+                                    <h4 class="editorial-serif text-3xl text-charcoal">Message received!</h4>
+                                    <p id="contact-success-text"
+                                        class="text-xs sm:text-sm text-muted max-w-sm mx-auto leading-relaxed"></p>
+                                </div>
+                                <button id="reset-contact-form-btn" type="button"
+                                    class="px-5 py-2.5 rounded-full border border-hairline hover:border-amberbrand bg-paper text-xs font-semibold text-charcoal transition-colors cursor-pointer">
+                                    Send another message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CLEAN EDITORIAL DEEP CHARCOAL FOOTER ==================== -->
+    <footer class="px-[14px] sm:px-[18px] pb-[18px] bg-paper">
+        <div class="bg-charcoal text-paper rounded-[28px] pt-12 sm:pt-14 pb-4 overflow-hidden border border-white/5">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+                <div class="grid grid-cols-2 md:grid-cols-12 gap-8 pb-10 border-b border-[#2A2724]">
+                    <!-- Brand Blurb with Mini Avatar & Direct Email -->
+                    <div class="col-span-2 md:col-span-5 space-y-4">
+                        <a href="#top" class="roll-trigger inline-flex items-center gap-3">
+                            <span
+                                class="w-9 h-9 rounded-full bg-amberbrand/20 border border-amberbrand/40 overflow-hidden flex items-center justify-center shrink-0">
+                                <svg viewBox="0 0 60 60" class="w-full h-full">
+                                    <rect width="60" height="60" fill="#E79338" />
+                                    <circle cx="30" cy="24" r="11" fill="#F0B589" />
+                                    <path d="M18 22 C18 11, 42 11, 42 22 C41 16, 35 14, 28 15 C22 16, 19 19, 18 22 Z"
+                                        fill="#141210" />
+                                    <path d="M11 58 C11 41, 19 36, 30 36 C41 36, 49 41, 49 58 Z" fill="#141210" />
+                                </svg>
+                            </span>
+                            <span class="roll-link roll-on-dark font-sans font-extrabold text-xl text-white">
+                                <span class="roll-link-track"><span class="roll-link-primary">Shashi<span
+                                            class="text-amberbrand">.</span></span><span
+                                        class="roll-link-secondary">Shashi.</span></span>
+                            </span>
+                        </a>
+                        <p class="text-xs sm:text-[13px] text-white/65 leading-relaxed max-w-sm">
+                            Independent web developer &amp; UI designer crafting fast, tactile digital experiences.
+                        </p>
+                        <div class="flex items-center gap-2.5 text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emeraldlive shrink-0"></span>
+                            <a href="mailto:shashi@hyperxshashi.dev"
+                                class="roll-link roll-on-dark font-mono text-[11px] text-white/85">
+                                <span class="roll-link-track"><span
+                                        class="roll-link-primary">shashi@hyperxshashi.dev</span><span
+                                        class="roll-link-secondary">shashi@hyperxshashi.dev</span></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Site Links -->
+                    <div class="md:col-span-2 space-y-2.5">
+                        <span class="meta-mono text-white/40 block" style="font-size: 10px;">Site</span>
+                        <div class="flex flex-col items-start gap-2 text-xs font-medium text-white/80">
+                            <a href="#about" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">About</span><span
+                                        class="roll-link-secondary">About</span></span></a>
+                            <a href="#work" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Work</span><span
+                                        class="roll-link-secondary">Work</span></span></a>
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Services</span><span
+                                        class="roll-link-secondary">Services</span></span></a>
+                            <a href="#contact" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Contact</span><span
+                                        class="roll-link-secondary">Contact</span></span></a>
+                        </div>
+                    </div>
+
+                    <!-- Services Links -->
+                    <div class="md:col-span-3 space-y-2.5">
+                        <span class="meta-mono text-white/40 block" style="font-size: 10px;">Services</span>
+                        <div class="flex flex-col items-start gap-2 text-xs text-white/75">
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Web Design</span><span class="roll-link-secondary">Web
+                                        Design</span></span></a>
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Development</span><span
+                                        class="roll-link-secondary">Development</span></span></a>
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">E-Commerce</span><span
+                                        class="roll-link-secondary">E-Commerce</span></span></a>
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">UI/UX &amp; Motion</span><span
+                                        class="roll-link-secondary">UI/UX &amp; Motion</span></span></a>
+                            <a href="#services" class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Support</span><span
+                                        class="roll-link-secondary">Support</span></span></a>
+                        </div>
+                    </div>
+
+                    <!-- Connect Links -->
+                    <div class="md:col-span-2 space-y-2.5">
+                        <span class="meta-mono text-white/40 block" style="font-size: 10px;">Connect</span>
+                        <div class="flex flex-col items-start gap-2 text-xs text-white/75">
+                            <a href="https://github.com/hyperxshashi" target="_blank" rel="noopener noreferrer"
+                                class="arrow-trigger roll-trigger inline-flex items-center gap-1">
+                                <span class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                            class="roll-link-primary">GitHub</span><span
+                                            class="roll-link-secondary">GitHub</span></span></span>
+                                <span class="kinetic-arrow ka-diag w-3.5 h-3.5 text-amberbrand"><span
+                                        class="ka-primary">↗</span><span class="ka-secondary">↗</span></span>
+                            </a>
+                            <button type="button" class="copy-email-trigger roll-link roll-on-dark cursor-pointer">
+                                <span class="roll-link-track"><span class="roll-link-primary">Email</span><span
+                                        class="roll-link-secondary">Copy Email</span></span>
+                            </button>
+                            <a href="#contact" class="roll-link roll-on-dark">
+                                <span class="roll-link-track"><span class="roll-link-primary">Start a
+                                        project</span><span class="roll-link-secondary">Start a project</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Utility Bar -->
+                <div
+                    class="py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-white/60">
+                    <span>© 2026 Shashi (hyperxshashi). Crafted with precision.</span>
+                    <button id="back-to-top-btn" type="button"
+                        class="arrow-trigger roll-trigger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white hover:text-amberbrand transition-colors cursor-pointer">
+                        <span class="roll-link roll-on-dark"><span class="roll-link-track"><span
+                                    class="roll-link-primary">Back to top</span><span class="roll-link-secondary">Back
+                                    to top</span></span></span>
+                        <span class="kinetic-arrow ka-up w-5 h-5 rounded-full bg-amberbrand/20 text-amberbrand text-xs">
+                            <span class="ka-primary">↑</span>
+                            <span class="ka-secondary">↑</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- EDGE-TO-EDGE FULL-WIDTH "SHASHI" WORDMARK WITH CURSOR-TRACKING #E0882E SPOTLIGHT -->
+            <div class="w-full select-none cursor-crosshair px-1 sm:px-2 pt-2">
+                <svg id="footer-wordmark-svg" viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet"
+                    class="w-full h-auto block">
+                    <defs>
+                        <radialGradient id="shashi-amber-spotlight" gradientUnits="userSpaceOnUse" cx="500" cy="85"
+                            r="230">
+                            <stop offset="0%" stop-color="#E79338" stop-opacity="1" />
+                            <stop offset="55%" stop-color="#E0882E" stop-opacity="0.45" />
+                            <stop offset="100%" stop-color="#E0882E" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <text x="500" y="152" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs"
+                        font-family="Anton, Impact, sans-serif" font-size="192" fill="rgba(246, 244, 239, 0.1)"
+                        stroke="rgba(246, 244, 239, 0.22)" stroke-width="1">
+                        SHASHI
+                    </text>
+                    <text id="wordmark-glow-text" x="500" y="152" text-anchor="middle" textLength="992"
+                        lengthAdjust="spacingAndGlyphs" font-family="Anton, Impact, sans-serif" font-size="192"
+                        fill="url(#shashi-amber-spotlight)" opacity="0" style="transition: opacity 0.35s ease;">
+                        SHASHI
+                    </text>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CASE STUDY LIGHTBOX MODAL ==================== -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 lg:p-10" role="dialog"
+        aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-backdrop"
+            class="absolute inset-0 bg-charcoal/75 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="modal-dialog"
+            class="relative z-10 w-full max-w-5xl max-h-[90vh] bg-paper border border-hairline rounded-[24px] overflow-hidden flex flex-col shadow-2xl scale-95 opacity-0 transition-all duration-300">
+            <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-hairline bg-white shrink-0">
+                <div class="flex items-center gap-2.5 meta-mono text-amberdeep" style="font-size: 10px;">
+                    <span id="modal-index">01 / 08</span>
+                    <span class="text-hairline">·</span>
+                    <span id="modal-category">CATEGORY</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="modal-prev" type="button"
+                        class="px-3 py-1.5 rounded-full border border-hairline hover:border-amberbrand meta-mono text-muted hover:text-charcoal transition-colors cursor-pointer"
+                        style="font-size: 10px;">← Prev</button>
+                    <button id="modal-next" type="button"
+                        class="px-3 py-1.5 rounded-full border border-hairline hover:border-amberbrand meta-mono text-muted hover:text-charcoal transition-colors cursor-pointer"
+                        style="font-size: 10px;">Next →</button>
+                    <button id="modal-close" type="button"
+                        class="ml-1 px-3.5 py-1.5 rounded-full border border-hairline hover:border-amberbrand meta-mono text-charcoal transition-colors cursor-pointer"
+                        style="font-size: 10px;">Esc ✕</button>
+                </div>
+            </div>
+            <div class="overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
+                <div
+                    class="lg:col-span-6 p-5 sm:p-8 bg-sand/70 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-center">
+                    <div id="modal-preview" class="rounded-2xl overflow-hidden border border-hairline shadow-sm"></div>
+                </div>
+                <div class="lg:col-span-6 p-5 sm:p-8 space-y-6 bg-white">
+                    <div>
+                        <h3 id="modal-title" class="editorial-serif text-4xl text-charcoal">Project Title</h3>
+                        <p id="modal-tagline" class="text-sm text-amberdeep font-semibold mt-1"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 py-4 border-y border-hairline">
+                        <div>
+                            <span class="meta-mono text-muted block" style="font-size: 9px;">Role</span>
+                            <span id="modal-role" class="text-sm text-charcoal font-semibold mt-1 block"></span>
+                        </div>
+                        <div>
+                            <span class="meta-mono text-muted block" style="font-size: 9px;">Key Highlight</span>
+                            <span id="modal-metric" class="text-sm text-charcoal font-semibold mt-1 block"></span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="meta-mono text-amberdeep block" style="font-size: 10px;">Overview</span>
+                        <p id="modal-overview" class="text-sm text-muted leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="meta-mono text-amberdeep block" style="font-size: 10px;">Challenge &amp;
+                            Solution</span>
+                        <p id="modal-solution" class="text-sm text-muted leading-relaxed"></p>
+                    </div>
+                    <div>
+                        <span class="meta-mono text-amberdeep block mb-2.5" style="font-size: 10px;">Tech Stack</span>
+                        <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                        <a href="https://github.com/hyperxshashi" target="_blank" rel="noopener noreferrer"
+                            class="arrow-trigger roll-trigger inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs font-semibold transition-colors">
+                            <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span
+                                        class="roll-link-primary">Explore on GitHub</span><span
+                                        class="roll-link-secondary">Explore on GitHub</span></span></span>
+                            <span class="kinetic-arrow ka-diag w-6 h-6 rounded-full bg-amberbrand text-white text-xs">
+                                <span class="ka-primary">↗</span>
+                                <span class="ka-secondary">↗</span>
+                            </span>
+                        </a>
+                        <a href="#contact" id="modal-inquire-btn"
+                            class="roll-link text-xs font-semibold text-amberdeep">
+                            <span class="roll-link-track"><span class="roll-link-primary">Build something similar
+                                    →</span><span class="roll-link-secondary">Build something similar →</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+        <div
+            class="px-5 py-3 rounded-full bg-charcoal text-white border border-white/15 font-mono text-[11px] shadow-2xl flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-amberbrand"></span>
+            <span id="toast-msg">Notification</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script>
+            (function () {
+                'use strict';
+
+                // ==================== 1. CUSTOM VELVETY rAF SMOOTH-SCROLL ENGINE ====================
+                let activeScrollRaf = null;
+
+                function cancelActiveScroll() {
+                    if (activeScrollRaf !== null) {
+                        cancelAnimationFrame(activeScrollRaf);
+                        activeScrollRaf = null;
+                    }
+                }
+                window.addEventListener('wheel', cancelActiveScroll, { passive: true });
+                window.addEventListener('touchstart', cancelActiveScroll, { passive: true });
+                window.addEventListener('keydown', (e) => {
+                    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', 'Home', 'End'].includes(e.code)) {
+                        cancelActiveScroll();
+                    }
+                });
+
+                function easeInOutQuint(t) {
+                    return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+                }
+
+                function smoothScrollTo(targetY, duration = 900) {
+                    cancelActiveScroll();
+                    const startY = window.scrollY || window.pageYOffset;
+                    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                    const clampedTarget = Math.max(0, Math.min(targetY, maxScroll));
+                    const distance = clampedTarget - startY;
+                    if (Math.abs(distance) < 2) return;
+
+                    const startTime = performance.now();
+                    function step(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        window.scrollTo(0, startY + distance * easeInOutQuint(progress));
+                        if (progress < 1) {
+                            activeScrollRaf = requestAnimationFrame(step);
+                        } else {
+                            activeScrollRaf = null;
+                        }
+                    }
+                    activeScrollRaf = requestAnimationFrame(step);
+                }
+
+                const modal = document.getElementById('case-modal');
+                const modalBackdrop = document.getElementById('modal-backdrop');
+                const modalDialog = document.getElementById('modal-dialog');
+                let currentModalIndex = -1;
+
+                function closeModal() {
+                    if (!modal) return;
+                    modalBackdrop.classList.add('opacity-0');
+                    modalDialog.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        document.body.style.overflow = '';
+                        currentModalIndex = -1;
+                    }, 280);
+                }
+
+                document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                    anchor.addEventListener('click', (e) => {
+                        const href = anchor.getAttribute('href');
+                        if (!href || href === '#') return;
+                        const target = document.querySelector(href);
+                        if (!target) return;
+                        e.preventDefault();
+                        if (modal && !modal.classList.contains('hidden')) closeModal();
+                        const offset = href === '#top' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 88);
+                        smoothScrollTo(offset, href === '#top' ? 1200 : 900);
+                    });
+                });
+
+                const backToTopBtn = document.getElementById('back-to-top-btn');
+                if (backToTopBtn) {
+                    backToTopBtn.addEventListener('click', () => {
+                        smoothScrollTo(0, 1250);
+                    });
+                }
+
+                // ==================== 2. MOBILE NAVIGATION DRAWER ====================
+                const mobileDrawer = document.getElementById('mobile-drawer');
+                const mobileMenuOpenBtn = document.getElementById('mobile-menu-open');
+                const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+
+                function openMobileMenu() {
+                    if (!mobileDrawer) return;
+                    mobileDrawer.classList.remove('hidden');
+                    mobileDrawer.classList.add('flex');
+                    mobileDrawer.setAttribute('aria-hidden', 'false');
+                    requestAnimationFrame(() => mobileDrawer.classList.remove('opacity-0'));
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeMobileMenu() {
+                    if (!mobileDrawer) return;
+                    mobileDrawer.classList.add('opacity-0');
+                    mobileDrawer.setAttribute('aria-hidden', 'true');
+                    setTimeout(() => {
+                        mobileDrawer.classList.add('hidden');
+                        mobileDrawer.classList.remove('flex');
+                        document.body.style.overflow = '';
+                    }, 280);
+                }
+
+                if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
+                if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+                document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                    link.addEventListener('click', closeMobileMenu);
+                });
+
+                // ==================== 3. EXACT 5PX GAP HERO "SHASHI" FITTER ====================
+                const heroWordmarkWrap = document.getElementById('hero-wordmark-wrap');
+                const heroWordmarkEl = document.getElementById('hero-shashi-wordmark');
+
+                function fitHeroWordmark() {
+                    if (!heroWordmarkWrap || !heroWordmarkEl) return;
+                    const availableWidth = heroWordmarkWrap.clientWidth - 10; // exact 5px left + 5px right
+                    if (availableWidth <= 0) return;
+
+                    heroWordmarkEl.style.fontSize = '100px';
+                    // Measure true intrinsic text width of the inline-block span
+                    const measuredWidth = heroWordmarkEl.getBoundingClientRect().width;
+                    if (measuredWidth > 0) {
+                        const exactSize = (availableWidth / measuredWidth) * 100;
+                        heroWordmarkEl.style.fontSize = `${exactSize.toFixed(2)}px`;
+                    }
+                }
+
+                if (typeof ResizeObserver !== 'undefined' && heroWordmarkWrap) {
+                    new ResizeObserver(fitHeroWordmark).observe(heroWordmarkWrap);
+                }
+                window.addEventListener('resize', fitHeroWordmark);
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(fitHeroWordmark);
+                }
+                fitHeroWordmark();
+
+                // ==================== 4. MOUSE-REACTIVE 3D AVATAR & EYE TRACKING ====================
+                const avatarTiltRoot = document.getElementById('avatar-tilt-root');
+                const layerShoulders = document.getElementById('avatar-layer-shoulders');
+                const layerHead = document.getElementById('avatar-layer-head');
+                const layerFace = document.getElementById('avatar-layer-face');
+                const avatarPupils = document.getElementById('avatar-pupils');
+                const avatarState = { tx: 0, ty: 0, cx: 0, cy: 0 };
+
+                if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && avatarTiltRoot) {
+                    window.addEventListener('mousemove', (e) => {
+                        const rect = avatarTiltRoot.getBoundingClientRect();
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height * 0.42;
+                        avatarState.tx = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.5)));
+                        avatarState.ty = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.5)));
+                    }, { passive: true });
+
+                    document.addEventListener('mouseleave', () => {
+                        avatarState.tx = 0;
+                        avatarState.ty = 0;
+                    });
+
+                    function animateAvatar() {
+                        avatarState.cx += (avatarState.tx - avatarState.cx) * 0.085;
+                        avatarState.cy += (avatarState.ty - avatarState.cy) * 0.085;
+
+                        const rx = (-avatarState.cy * 6.5).toFixed(2);
+                        const ry = (avatarState.cx * 9.5).toFixed(2);
+                        avatarTiltRoot.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+                        if (layerShoulders) layerShoulders.setAttribute('transform', `translate(${(avatarState.cx * 2.5).toFixed(2)}, ${(avatarState.cy * 1.5).toFixed(2)})`);
+                        if (layerHead) layerHead.setAttribute('transform', `translate(${(avatarState.cx * 6.5).toFixed(2)}, ${(avatarState.cy * 4.2).toFixed(2)})`);
+                        if (layerFace) layerFace.setAttribute('transform', `translate(${(avatarState.cx * 8.5).toFixed(2)}, ${(avatarState.cy * 5.2).toFixed(2)})`);
+                        if (avatarPupils) avatarPupils.setAttribute('transform', `translate(${(avatarState.cx * 4.2).toFixed(2)}, ${(avatarState.cy * 2.4).toFixed(2)})`);
+                        requestAnimationFrame(animateAvatar);
+                    }
+                    requestAnimationFrame(animateAvatar);
+                }
+
+                // ==================== 5. ISOLATED ABOUT SECTION PHOTO UPLOAD ====================
+                const aboutPortraitInput = document.getElementById('about-portrait-input');
+                const aboutUploadedPhoto = document.getElementById('about-uploaded-photo');
+                const aboutPortraitPlaceholder = document.getElementById('about-portrait-placeholder');
+
+                if (aboutPortraitInput && aboutUploadedPhoto) {
+                    aboutPortraitInput.addEventListener('change', (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = (evt) => {
+                            aboutUploadedPhoto.src = evt.target.result;
+                            aboutUploadedPhoto.classList.remove('hidden');
+                            if (aboutPortraitPlaceholder) aboutPortraitPlaceholder.classList.add('opacity-0');
+                            showToast('About portrait updated');
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                // ==================== 6. LIVE IST CLOCK ====================
+                function updateISTClock() {
+                    try {
+                        const str = new Date().toLocaleTimeString('en-GB', {
+                            timeZone: 'Asia/Kolkata',
+                            hour12: false,
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            second: '2-digit'
+                        });
+                        ['ist-clock-hero', 'ist-clock-about'].forEach((id) => {
+                            const el = document.getElementById(id);
+                            if (el) el.textContent = str;
+                        });
+                    } catch (err) {
+                        // Ignore timezone fallback errors
+                    }
+                }
+                updateISTClock();
+                setInterval(updateISTClock, 1000);
+
+                // ==================== 7. SEAMLESS SCROLL-LINKED RIGHT-TO-CENTER STAGGERED MORPHING NAVBAR ====================
+                const morphNav = document.getElementById('morph-nav');
+                const morphBrand = document.getElementById('morph-nav-brand');
+                const morphCta = document.getElementById('morph-nav-cta');
+                const morphLinks = Array.from(document.querySelectorAll('.morph-nav-link'));
+                const heroNavAnchor = document.getElementById('hero-nav-anchor');
+                const activePill = document.getElementById('nav-active-pill');
+                const trackedSections = ['about', 'work', 'services', 'contact']
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+
+                let anchorRectCache = null;
+                let smoothedNavP = 0;
+                let navRafId = null;
+
+                function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+                function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+                function lerp(a, b, t) { return a + (b - a) * t; }
+                function subProgress(p, start, end) {
+                    return easeOutCubic(clamp01((p - start) / (end - start)));
+                }
+
+                function measureHeroNavAnchor() {
+                    if (!heroNavAnchor || window.innerWidth < 1024) return;
+                    const r = heroNavAnchor.getBoundingClientRect();
+                    anchorRectCache = {
+                        left: r.left,
+                        top: r.top + window.scrollY,
+                        width: r.width,
+                        height: r.height
+                    };
+                }
+
+                function moveActivePill(sectionId, showPill) {
+                    if (!activePill) return;
+                    if (!showPill) {
+                        activePill.style.opacity = '0';
+                        morphLinks.forEach((l) => l.classList.remove('text-amberdeep'));
+                        return;
+                    }
+                    const activeLink = morphLinks.find((l) => l.dataset.section === sectionId);
+                    if (!activeLink) {
+                        activePill.style.opacity = '0';
+                        return;
+                    }
+                    activePill.style.opacity = '1';
+                    activePill.style.width = `${activeLink.offsetWidth}px`;
+                    activePill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+                    morphLinks.forEach((l) => l.classList.toggle('text-amberdeep', l === activeLink));
+                }
+
+                function applyMorphNavbar(rawP) {
+                    if (!morphNav || window.innerWidth < 1024) return;
+                    if (!anchorRectCache) measureHeroNavAnchor();
+                    if (!anchorRectCache) return;
+
+                    const scrollY = window.scrollY;
+                    const p = easeOutCubic(rawP);
+
+                    const startCenterX = anchorRectCache.left + anchorRectCache.width / 2;
+                    const endCenterX = window.innerWidth / 2;
+                    const currentCenterX = lerp(startCenterX, endCenterX, p);
+
+                    const startTop = Math.max(16, anchorRectCache.top - scrollY * 0.45);
+                    const endTop = 16;
+                    const currentTop = lerp(startTop, endTop, p);
+
+                    const startWidth = anchorRectCache.width;
+                    const endWidth = Math.min(720, window.innerWidth * 0.92);
+                    const currentWidth = lerp(startWidth, endWidth, p);
+
+                    morphNav.style.opacity = '1';
+                    morphNav.style.left = `${currentCenterX.toFixed(1)}px`;
+                    morphNav.style.top = `${currentTop.toFixed(1)}px`;
+                    morphNav.style.width = `${currentWidth.toFixed(1)}px`;
+                    morphNav.style.transform = `translateX(-50%)`;
+                    morphNav.style.padding = `${lerp(0, 8, p).toFixed(1)}px ${lerp(0, 14, p).toFixed(1)}px`;
+                    morphNav.style.borderRadius = `${lerp(0, 999, p).toFixed(1)}px`;
+                    morphNav.style.backgroundColor = `rgba(255, 255, 255, ${(0.92 * p).toFixed(3)})`;
+                    morphNav.style.backdropFilter = p > 0.05 ? `blur(${(16 * p).toFixed(1)}px)` : 'none';
+                    morphNav.style.webkitBackdropFilter = p > 0.05 ? `blur(${(16 * p).toFixed(1)}px)` : 'none';
+                    morphNav.style.border = `1px solid rgba(227, 221, 210, ${(0.95 * p).toFixed(3)})`;
+                    morphNav.style.boxShadow = `0 18px 46px -16px rgba(20, 18, 16, ${(0.18 * p).toFixed(3)})`;
+
+                    // Staggered arrival: Brand -> Links 1..4 -> CTA
+                    const brandP = subProgress(rawP, 0.12, 0.45);
+                    morphBrand.style.maxWidth = `${(130 * brandP).toFixed(1)}px`;
+                    morphBrand.style.opacity = brandP.toFixed(3);
+                    morphBrand.style.transform = `translate3d(${lerp(-18, 0, brandP).toFixed(1)}px, 0, 0) scale(${lerp(0.9, 1, brandP).toFixed(3)})`;
+                    morphBrand.style.pointerEvents = brandP > 0.4 ? 'auto' : 'none';
+
+                    const linkStarts = [0.18, 0.30, 0.42, 0.54];
+                    morphLinks.forEach((link, idx) => {
+                        const start = linkStarts[idx] || 0.18;
+                        const lp = subProgress(rawP, start, Math.min(1, start + 0.34));
+                        const wave = Math.sin(lp * Math.PI);
+                        const yShift = -wave * 5;
+                        const scale = 1 + wave * 0.04;
+                        link.style.transform = `translate3d(0, ${yShift.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+                    });
+
+                    const ctaP = subProgress(rawP, 0.55, 0.92);
+                    morphCta.style.maxWidth = `${(175 * ctaP).toFixed(1)}px`;
+                    morphCta.style.opacity = ctaP.toFixed(3);
+                    morphCta.style.transform = `translate3d(${lerp(18, 0, ctaP).toFixed(1)}px, 0, 0) scale(${lerp(0.9, 1, ctaP).toFixed(3)})`;
+                    morphCta.style.pointerEvents = ctaP > 0.4 ? 'auto' : 'none';
+
+                    // Active Section Pill tracking
+                    const probeY = scrollY + window.innerHeight * 0.35;
+                    let currentId = 'about';
+                    for (const sec of trackedSections) {
+                        if (sec.offsetTop <= probeY) currentId = sec.id;
+                    }
+                    if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+                        currentId = 'contact';
+                    }
+                    moveActivePill(currentId, rawP > 0.45);
+                }
+
+                function stepMorphNavbar() {
+                    navRafId = null;
+                    const targetP = clamp01(window.scrollY / 460);
+                    smoothedNavP += (targetP - smoothedNavP) * 0.18;
+                    if (Math.abs(targetP - smoothedNavP) < 0.0008) smoothedNavP = targetP;
+                    applyMorphNavbar(smoothedNavP);
+                    if (Math.abs(targetP - smoothedNavP) >= 0.0008) {
+                        navRafId = requestAnimationFrame(stepMorphNavbar);
+                    }
+                }
+
+                function updateMorphNavbar() {
+                    if (navRafId === null) {
+                        navRafId = requestAnimationFrame(stepMorphNavbar);
+                    }
+                }
+
+                // ==================== 8. 02 / CURATED SCROLL-STACKING PROJECT DECK ====================
+                const projects = [
+                    {
+                        num: '01 / 08',
+                        title: 'VÉLOUR',
+                        category: 'E-Commerce',
+                        tagline: 'Luxury fragrance house & editorial e-commerce flagship',
+                        role: 'UI Direction & Full-Stack Build',
+                        metric: '99 Lighthouse · Sub-1s LCP',
+                        overview: 'An olfactory storytelling storefront built for a contemporary artisanal perfume house, pairing warm serif typography with a zero-friction slide-over cart and scent-note discovery matrix.',
+                        solution: 'Designed a modular fragrance pyramid explorer and multi-step UPI/card checkout flow that keeps shoppers immersed without page reloads.',
+                        stack: ['React', 'Vite', 'Tailwind CSS', 'Motion UI'],
+                        preview: `
+                    <div class="bg-[#181512] text-[#F6F4EF] p-6 aspect-[16/10] flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-white/60">
+                            <span>VÉLOUR · PARIS</span><span>BAG (02)</span>
+                        </div>
+                        <div class="my-auto text-center space-y-2">
+                            <span class="font-mono text-[9px] tracking-[0.25em] text-[#E79338] uppercase">EXTRAIT DE PARFUM</span>
+                            <div class="font-serif italic text-4xl sm:text-5xl text-white">Noir Ambre</div>
+                            <div class="flex justify-center gap-2 pt-1">
+                                <span class="px-2.5 py-0.5 rounded-full border border-white/20 text-[9px] font-mono">Saffron</span>
+                                <span class="px-2.5 py-0.5 rounded-full border border-white/20 text-[9px] font-mono">Oud Wood</span>
+                                <span class="px-2.5 py-0.5 rounded-full border border-white/20 text-[9px] font-mono">Amber</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-white/10 text-[10px] font-mono">
+                            <span class="text-white/70">50 ML / ₹4,800</span>
+                            <span class="px-3 py-1 rounded-full bg-[#E0882E] text-white font-semibold">Add to Bag →</span>
+                        </div>
+                    </div>`
+                    },
+                    {
+                        num: '02 / 08',
+                        title: 'Flux Player',
+                        category: 'Web App',
+                        tagline: 'Offline-first lossless web audio player & live visualizer',
+                        role: 'Product Design & Frontend',
+                        metric: '60fps Web Audio Canvas',
+                        overview: 'A minimalist browser-based music workspace with real-time FFT equalizer bars, keyboard-first queue management, and adaptive album-art theming.',
+                        solution: 'Built a dedicated Web Audio API analyzer pipeline paired with IndexedDB playlist persistence so playback remains seamless offline.',
+                        stack: ['JavaScript', 'Web Audio API', 'PWA', 'Tailwind CSS'],
+                        preview: `
+                    <div class="bg-[#141210] text-white p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-white/50">
+                            <span>FLUX // LOSSLESS</span><span class="text-[#16A34A]">● 96kHz FLAC</span>
+                        </div>
+                        <div class="flex items-end gap-1.5 h-20 my-auto px-2">
+                            <span class="eq-bar flex-1 bg-[#E0882E] rounded-full h-12" style="animation-delay:0s"></span>
+                            <span class="eq-bar flex-1 bg-[#E79338] rounded-full h-20" style="animation-delay:0.15s"></span>
+                            <span class="eq-bar flex-1 bg-[#E0882E] rounded-full h-14" style="animation-delay:0.3s"></span>
+                            <span class="eq-bar flex-1 bg-white/80 rounded-full h-16" style="animation-delay:0.45s"></span>
+                            <span class="eq-bar flex-1 bg-[#E0882E] rounded-full h-10" style="animation-delay:0.2s"></span>
+                            <span class="eq-bar flex-1 bg-[#E79338] rounded-full h-[4.5rem]" style="animation-delay:0.35s"></span>
+                            <span class="eq-bar flex-1 bg-white/60 rounded-full h-12" style="animation-delay:0.5s"></span>
+                            <span class="eq-bar flex-1 bg-[#E0882E] rounded-full h-16" style="animation-delay:0.1s"></span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                            <div>
+                                <div class="text-xs font-bold">Midnight Resonance</div>
+                                <div class="text-[10px] font-mono text-white/50">02:41 / 04:18</div>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-[#E0882E] text-white flex items-center justify-center text-xs font-bold">▶</span>
+                        </div>
+                    </div>`
+                    },
+                    {
+                        num: '03 / 08',
+                        title: 'BUNK',
+                        category: 'Web App',
+                        tagline: 'Smart college attendance calculator & safe-leave planner',
+                        role: 'Creator & Full-Stack Dev',
+                        metric: 'Instant 75% Threshold Sim',
+                        overview: 'A clean student utility that tracks per-subject attendance and calculates exactly how many classes you can safely skip—or must attend—to stay above 75%.',
+                        solution: 'Engineered one-tap timetable logging, instant what-if sliders, and local storage backups wrapped in a crisp mobile-first card interface.',
+                        stack: ['React', 'Tailwind CSS', 'LocalStorage', 'Vite'],
+                        preview: `
+                    <div class="bg-[#F6F4EF] text-[#141210] p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-[#615C55]">
+                            <span>BUNK // SEMESTER 05</span><span class="px-2 py-0.5 rounded-full bg-[#16A34A]/15 text-[#16A34A] font-bold">SAFE ZONE</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 my-auto">
+                            <div class="p-3.5 rounded-2xl bg-white border border-[#E3DDD2]">
+                                <div class="font-mono text-[9px] text-[#615C55]">OVERALL</div>
+                                <div class="font-display text-3xl text-[#141210] mt-1">82.4%</div>
+                                <div class="text-[10px] text-[#16A34A] font-semibold mt-0.5">Can bunk 4 classes</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white border border-[#E3DDD2]">
+                                <div class="font-mono text-[9px] text-[#615C55]">DATA STRUCT.</div>
+                                <div class="font-display text-3xl text-[#D97724] mt-1">73.8%</div>
+                                <div class="text-[10px] text-[#D97724] font-semibold mt-0.5">Attend next 2</div>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-[#E3DDD2] overflow-hidden">
+                            <div class="h-full bg-[#E0882E] rounded-full" style="width:82%"></div>
+                        </div>
+                    </div>`
+                    },
+                    {
+                        num: '04 / 08',
+                        title: 'APERTURE-INDEX',
+                        category: 'Design',
+                        tagline: 'Curated editorial photography archive & EXIF inspector',
+                        role: 'Design & Frontend Engineering',
+                        metric: 'Zero-Jank Masonry Grid',
+                        overview: 'A visual directory for street and architectural photographers featuring Swiss grid typography, focal-length filters, and clean EXIF metadata strips.',
+                        solution: 'Implemented progressive blur-up image frames, keyboard gallery navigation, and color-palette extraction badges.',
+                        stack: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'EXIF'],
+                        preview: `
+                    <div class="bg-[#EFECE4] text-[#141210] p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-[#615C55]">
+                            <span>APERTURE-INDEX</span><span>35MM · F/1.8 · ISO 400</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 my-auto h-28">
+                            <div class="rounded-xl bg-[#141210] p-2.5 flex items-end text-[9px] font-mono text-white/80">TOKYO 04</div>
+                            <div class="rounded-xl bg-[#E0882E] p-2.5 flex items-end text-[9px] font-mono text-white">VARANASI</div>
+                            <div class="rounded-xl bg-[#3A3530] p-2.5 flex items-end text-[9px] font-mono text-white/80">MONOLITH</div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-[#615C55] border-t border-[#D8D1C4] pt-2.5">
+                            <span>ARCHIVE VOL. 09</span><span>42 FRAMES →</span>
+                        </div>
+                    </div>`
+                    },
+                    {
+                        num: '05 / 08',
+                        title: 'Altus',
+                        category: 'Design',
+                        tagline: 'Architectural studio flagship with spatial case studies',
+                        role: 'Web Design & Motion',
+                        metric: 'Editorial Scroll Narrative',
+                        overview: 'A calm, gallery-grade portfolio for an independent architecture practice emphasizing generous whitespace, warm limestone tones, and blueprint overlays.',
+                        solution: 'Created fluid typography scales and scroll-triggered floorplan comparisons that keep high-resolution visuals crisp across mobile and 4K displays.',
+                        stack: ['React', 'Tailwind CSS', 'SVG Motion', 'CSS Grid'],
+                        preview: `
+                    <div class="bg-white text-[#141210] p-6 aspect-[16/10] flex flex-col justify-between border border-[#E3DDD2]">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-[#615C55]">
+                            <span>ALTUS ARCHITECTS</span><span>EST. 2019</span>
+                        </div>
+                        <div class="my-auto flex items-center justify-between gap-4">
+                            <div>
+                                <div class="font-serif text-3xl sm:text-4xl leading-none">Courtyard<br><em class="text-[#D97724]">Pavilion</em></div>
+                                <div class="font-mono text-[9px] text-[#615C55] mt-2">JAIPUR · 4,200 SQ FT</div>
+                            </div>
+                            <div class="w-24 h-24 rounded-2xl bg-[#F6F4EF] border border-[#E3DDD2] flex items-center justify-center">
+                                <div class="w-12 h-12 border-2 border-[#E0882E] rotate-45"></div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#615C55]">01 / RESIDENTIAL MONOGRAPH</div>
+                    </div>`
+                    },
+                    {
+                        num: '06 / 08',
+                        title: 'Circuit Studio',
+                        category: 'Web App',
+                        tagline: 'Interactive browser-based logic gate & circuit sandbox',
+                        role: 'Algorithm & Canvas UI',
+                        metric: 'Real-Time Signal Propagation',
+                        overview: 'An interactive digital-logic playground where students wire AND, OR, XOR, and flip-flop nodes directly in the browser with live signal pulsing.',
+                        solution: 'Wrote a lightweight directed-graph evaluator with snap-to-grid SVG bezier wires and live truth-table generation.',
+                        stack: ['JavaScript', 'SVG Canvas', 'Graph Engine', 'Tailwind'],
+                        preview: `
+                    <div class="bg-[#181614] text-white p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-white/55">
+                            <span>CIRCUIT.STUDIO</span><span class="text-[#E79338]">SIM: RUNNING</span>
+                        </div>
+                        <div class="my-auto flex items-center justify-between gap-2 px-2">
+                            <span class="px-3 py-2 rounded-lg bg-white/10 border border-white/20 font-mono text-[10px]">IN A: 1</span>
+                            <span class="h-[2px] flex-1 bg-[#E0882E]"></span>
+                            <span class="px-3.5 py-2.5 rounded-xl bg-[#E0882E] text-white font-mono text-xs font-bold">XOR</span>
+                            <span class="h-[2px] flex-1 bg-[#16A34A]"></span>
+                            <span class="px-3 py-2 rounded-lg bg-[#16A34A]/20 border border-[#16A34A] text-[#16A34A] font-mono text-[10px]">OUT: 1</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-white/50">12 NODES · 0.4ms TICK</div>
+                    </div>`
+                    },
+                    {
+                        num: '07 / 08',
+                        title: 'Lensfit',
+                        category: 'E-Commerce',
+                        tagline: 'Modern eyewear DTC storefront with face-shape guide',
+                        role: 'UI/UX & Storefront Dev',
+                        metric: '3-Step Guided Frame Match',
+                        overview: 'A crisp direct-to-consumer optical storefront combining an interactive frame-fit selector, instant prescription lens pricing, and comparison drawers.',
+                        solution: 'Simplified complex optical customization into three clear visual steps, reducing decision friction on mobile screens.',
+                        stack: ['React', 'Tailwind CSS', 'State Machine', 'Razorpay UI'],
+                        preview: `
+                    <div class="bg-[#F6F4EF] text-[#141210] p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-[#615C55]">
+                            <span>LENSFIT OPTICAL</span><span>TRY-ON GUIDE</span>
+                        </div>
+                        <div class="my-auto flex flex-col items-center gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-10 rounded-full border-[3px] border-[#141210]"></div>
+                                <div class="w-4 h-[3px] bg-[#141210]"></div>
+                                <div class="w-14 h-10 rounded-full border-[3px] border-[#141210]"></div>
+                            </div>
+                            <div class="text-xs font-bold">Kobe Tortoise · ₹2,499</div>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="w-4 h-4 rounded-full bg-[#141210] border border-white shadow"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#E0882E] border border-white shadow"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#7C5A3C] border border-white shadow"></span>
+                        </div>
+                    </div>`
+                    },
+                    {
+                        num: '08 / 08',
+                        title: 'FocusOS',
+                        category: 'Web App',
+                        tagline: 'Distraction-free deep-work timer, task deck & ambient mix',
+                        role: 'Design & Full-Stack Build',
+                        metric: 'Keyboard-Driven Workflow',
+                        overview: 'A calm daily productivity dashboard combining Pomodoro intervals, tactile task checklists, and ambient soundscapes in one focused workspace.',
+                        solution: 'Designed an uncluttered single-screen canvas with zero notification noise and instant keyboard shortcuts for entering flow state.',
+                        stack: ['React', 'Vite', 'Tailwind CSS', 'Python API'],
+                        preview: `
+                    <div class="bg-[#141210] text-[#F6F4EF] p-6 aspect-[16/10] flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-white/55">
+                            <span>FOCUS.OS</span><span class="text-[#E79338]">DEEP WORK</span>
+                        </div>
+                        <div class="my-auto text-center">
+                            <div class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">24:58</div>
+                            <div class="text-[11px] text-white/60 mt-1">Ship portfolio micro-interactions</div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-white/55 border-t border-white/10 pt-2.5">
+                            <span>3 / 5 TASKS DONE</span><span class="text-[#E79338]">PAUSE [SPACE]</span>
+                        </div>
+                    </div>`
+                    }
+                ];
+
+                const workStackDeck = document.getElementById('work-stack-deck');
+                let stackCardEls = [];
+
+                function renderStackingDeck(filterName) {
+                    if (!workStackDeck) return;
+                    workStackDeck.innerHTML = '';
+                    stackCardEls = [];
+
+                    const filtered = filterName === 'All'
+                        ? projects.map((p, i) => ({ p, origIndex: i }))
+                        : projects.map((p, i) => ({ p, origIndex: i })).filter(({ p }) => p.category === filterName);
+
+                    filtered.forEach(({ p, origIndex }, idx) => {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'stack-card-wrapper';
+                        wrapper.style.setProperty('--index', idx);
+
+                        const card = document.createElement('article');
+                        card.className = 'stack-card rounded-[26px] border border-hairline bg-white p-5 sm:p-8 lg:p-10 shadow-[0_24px_60px_-28px_rgba(20,18,16,0.18)] cursor-pointer';
+                        card.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                        <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+                            <div class="flex items-center gap-3 font-mono text-[11px] text-amberdeep uppercase tracking-widest">
+                                <span class="font-bold">${p.num}</span>
+                                <span class="text-hairline">/</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-paper border border-hairline text-muted text-[10px]">${p.category}</span>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="editorial-serif text-4xl sm:text-5xl text-charcoal leading-none">${p.title}</h3>
+                                <p class="text-sm sm:text-base font-semibold text-amberdeep">${p.tagline}</p>
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed">${p.overview}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${p.stack.map((tech) => `<span class="px-3 py-1 rounded-full bg-paper border border-hairline font-mono text-[10px] text-charcoal">${tech}</span>`).join('')}
+                            </div>
+                            <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-hairline">
+                                <span class="font-mono text-[11px] text-muted">${p.metric}</span>
+                                <span class="arrow-trigger roll-trigger inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs font-semibold transition-colors">
+                                    <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span class="roll-link-primary">View case study</span><span class="roll-link-secondary">View case study</span></span></span>
+                                    <span class="kinetic-arrow ka-right w-6 h-6 rounded-full bg-amberbrand text-white text-xs font-bold">
+                                        <span class="ka-primary">→</span>
+                                        <span class="ka-secondary">→</span>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 order-1 lg:order-2">
+                            <div class="rounded-2xl overflow-hidden border border-hairline shadow-md">${p.preview}</div>
+                        </div>
+                    </div>
+                `;
+
+                        card.addEventListener('click', () => openModal(origIndex));
+                        wrapper.appendChild(card);
+                        workStackDeck.appendChild(wrapper);
+                        stackCardEls.push({ wrapper, card });
+                    });
+
+                    updateStackDepthEffect();
+                }
+
+                function updateStackDepthEffect() {
+                    if (!stackCardEls.length) return;
+                    for (let i = 0; i < stackCardEls.length; i++) {
+                        const { card } = stackCardEls[i];
+                        const next = stackCardEls[i + 1];
+                        if (!next) {
+                            card.style.transform = 'scale(1)';
+                            card.style.filter = 'brightness(1)';
+                            continue;
+                        }
+                        const nextTop = next.wrapper.getBoundingClientRect().top;
+                        const triggerZone = window.innerHeight * 0.65;
+                        const overlap = clamp01((triggerZone - nextTop) / (window.innerHeight * 0.55));
+                        const scale = 1 - overlap * 0.045;
+                        const brightness = 1 - overlap * 0.06;
+                        card.style.transform = `scale(${scale.toFixed(4)})`;
+                        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+                    }
+                }
+
+                renderStackingDeck('All');
+
+                const filterBtns = document.querySelectorAll('.work-filter-btn');
+                filterBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const name = btn.dataset.filter;
+                        filterBtns.forEach((b) => {
+                            const match = b.dataset.filter === name;
+                            b.classList.toggle('bg-amberbrand', match);
+                            b.classList.toggle('text-white', match);
+                            b.classList.toggle('border-amberbrand', match);
+                            b.classList.toggle('bg-white', !match);
+                            b.classList.toggle('text-muted', !match);
+                            b.classList.toggle('border-hairline', !match);
+                        });
+                        renderStackingDeck(name);
+                    });
+                });
+
+                // ==================== 9. 03 / SERVICES (STICKY LEFT + 5 SCROLLING CARDS) ====================
+                const servicesData = [
+                    {
+                        num: '01', dev: '०१', title: 'Web Design',
+                        desc: 'Editorial layouts, expressive typography, and memorable visual hierarchy crafted specifically around your brand story.',
+                        deliverables: ['Custom UI Direction', 'Responsive Systems', 'Brand Typography'],
+                        timeline: '5–8 Days'
+                    },
+                    {
+                        num: '02', dev: '०२', title: 'Full-Stack Development',
+                        desc: 'Clean, maintainable React, Vite, Tailwind CSS, JavaScript, and Python builds engineered for rock-solid speed and reliability.',
+                        deliverables: ['React & Vite PWAs', 'Clean Semantic Code', 'API & Backend Logic'],
+                        timeline: '1–3 Weeks'
+                    },
+                    {
+                        num: '03', dev: '०३', title: 'UI/UX & Micro-Motion',
+                        desc: 'Tactile 60fps micro-interactions, scroll-linked choreography, 3D hover polish, and intuitive user flows across every device.',
+                        deliverables: ['Scroll Choreography', 'Interactive Prototypes', '60fps GPU Motion'],
+                        timeline: '1–2 Weeks'
+                    },
+                    {
+                        num: '04', dev: '०४', title: 'E-Commerce Storefronts',
+                        desc: 'High-converting online stores with smooth slide-over carts, multi-step checkouts, and Razorpay/Stripe UPI & card flows.',
+                        deliverables: ['Custom Cart & Checkout', 'UPI / Card Integration', 'Conversion UX'],
+                        timeline: '2–4 Weeks'
+                    },
+                    {
+                        num: '05', dev: '०५', title: 'Care, Speed & Support',
+                        desc: 'Post-launch refinements, domain/SSL deployment, performance tuning, and ongoing feature updates as your project grows.',
+                        deliverables: ['Core Web Vitals', 'Deployment & DNS', 'Ongoing Updates'],
+                        timeline: 'Flexible'
+                    }
+                ];
+
+                const servicesListEl = document.getElementById('services-scroll-list');
+                const serviceCards = [];
+
+                if (servicesListEl) {
+                    servicesData.forEach((s, idx) => {
+                        const card = document.createElement('div');
+                        card.className = `service-card rounded-[24px] border border-hairline bg-paper p-6 sm:p-8 space-y-5 ${idx === 0 ? 'active-service' : ''}`;
+                        card.dataset.index = idx;
+                        card.innerHTML = `
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="font-mono text-xs text-muted">
+                            <span class="text-amberdeep font-bold">${s.num}</span>
+                            <span class="ml-1.5 text-amberdeep/60">${s.dev}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white border border-hairline font-mono text-[10px] text-muted">${s.timeline}</span>
+                    </div>
+                    <div>
+                        <h3 class="editorial-serif text-3xl sm:text-4xl text-charcoal">${s.title}</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed mt-2.5">${s.desc}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-hairline/80">
+                        ${s.deliverables.map((d) => `<span class="px-3 py-1 rounded-full bg-white border border-hairline font-mono text-[10px] text-charcoal">${d}</span>`).join('')}
+                    </div>
+                `;
+                        servicesListEl.appendChild(card);
+                        serviceCards.push(card);
+                    });
+                }
+
+                // ==================== 10. 12 SERVICE QUESTIONS (STICKY LEFT + SCROLLING RIGHT Q1 → Q12) ====================
+                const faqs = [
+                    { q: 'How do we start a project together?', a: 'Send a quick message using the Contact section below or email shashi@hyperxshashi.dev with your idea and rough timeline. I reply within 24 hours with a clear plan, milestones, and transparent quote.' },
+                    { q: 'What kind of websites and web apps do you build?', a: 'I build high-craft personal portfolios, brand landing pages, custom e-commerce storefronts, and interactive React & Vite web apps or browser tools tailored to your exact workflow.' },
+                    { q: 'How long does a typical website take from start to launch?', a: 'A sharp portfolio or brand landing page usually takes 5–10 days. Custom e-commerce storefronts or interactive React/Vite web apps take 2–4 weeks depending on features and scope.' },
+                    { q: 'What tech stack do you use, and why custom code?', a: 'I primarily build with custom code—HTML5, Tailwind CSS, modern JavaScript, React, Vite PWAs, and Python—so your site loads faster, feels completely original, and isn’t trapped by template limits.' },
+                    { q: 'Do you handle both UI/UX design and full development?', a: 'Yes! I take projects from initial layout direction and typography all the way through responsive frontend engineering, micro-interactions, and production deployment.' },
+                    { q: 'Can you build e-commerce stores with UPI / payment gateways?', a: 'Absolutely. I build custom storefronts with smooth carts, multi-step progressive checkouts, live order tracking, and clean Razorpay/Stripe integration supporting UPI, cards, and net banking.' },
+                    { q: 'How involved do I need to be during the build?', a: 'Just a short kickoff chat and quick feedback at key checkpoints. I handle the heavy lifting and share live preview links along the way so you always see real progress.' },
+                    { q: 'How many revisions are included during design and build?', a: 'We align on layout and visual direction early, and I include 2–3 focused revision rounds so we can refine spacing, copy, and interactions until everything feels right.' },
+                    { q: 'Will my website look sharp and load fast on mobile devices?', a: 'Every layout is engineered mobile-first with fluid typography, responsive grids, and clean touch targets—tested across small phones, tablets, and wide desktop monitors.' },
+                    { q: 'Do you help with hosting, domains, and deployment?', a: 'Yes. I handle end-to-end deployment on GitHub Pages, Vercel, Netlify, or custom servers, including custom domain DNS setup and SSL certificates.' },
+                    { q: 'Do you work with founders and clients outside India as well?', a: 'Yes—while I’m based in Bihar, India, I collaborate seamlessly with founders, startups, and creators worldwide with clear async updates and flexible calls.' },
+                    { q: 'What happens after launch—do you provide updates and support?', a: 'Yes. I remain available after launch for performance checkups, content updates, and new feature additions as your brand or product grows.' }
+                ];
+
+                const faqAccordionEl = document.getElementById('faq-accordion');
+                const faqCards = [];
+
+                if (faqAccordionEl) {
+                    faqs.forEach((item, idx) => {
+                        const num = String(idx + 1).padStart(2, '0');
+                        const card = document.createElement('div');
+                        card.className = `faq-card rounded-[22px] border border-hairline bg-paper overflow-hidden ${idx === 0 ? 'open' : ''}`;
+                        card.innerHTML = `
+                    <button type="button" class="w-full text-left px-5 sm:px-7 py-5 flex items-center justify-between gap-4 cursor-pointer" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                        <div class="flex items-start gap-3.5 sm:gap-4">
+                            <span class="font-mono text-[11px] font-bold text-amberdeep pt-0.5 shrink-0">${num}</span>
+                            <span class="font-sans font-semibold text-sm sm:text-[15px] text-charcoal leading-snug">${item.q}</span>
+                        </div>
+                        <span class="faq-icon w-7 h-7 rounded-full border border-hairline bg-white flex items-center justify-center text-base font-light text-muted shrink-0">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <div class="faq-body px-5 sm:px-7 pb-6 pl-12 sm:pl-[3.85rem] text-xs sm:text-sm text-muted leading-relaxed">
+                                ${item.a}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                        const trigger = card.querySelector('button');
+                        trigger.addEventListener('click', () => {
+                            const isOpen = card.classList.contains('open');
+                            faqCards.forEach((c) => {
+                                c.classList.remove('open');
+                                c.querySelector('button').setAttribute('aria-expanded', 'false');
+                            });
+                            if (!isOpen) {
+                                card.classList.add('open');
+                                trigger.setAttribute('aria-expanded', 'true');
+                            }
+                        });
+
+                        faqAccordionEl.appendChild(card);
+                        faqCards.push(card);
+                    });
+                }
+
+                const activeServiceNumEl = document.getElementById('active-service-num');
+                const activeServiceRailEl = document.getElementById('active-service-rail');
+                const activeServiceLabelEl = document.getElementById('active-service-label');
+                const activeFaqNumEl = document.getElementById('active-faq-num');
+                const faqVerticalRailEl = document.getElementById('faq-vertical-rail');
+
+                function updateStickyTrackers() {
+                    const midY = window.innerHeight * 0.42;
+
+                    // Track active Service card (01 -> 05)
+                    if (serviceCards.length) {
+                        let activeSrvIdx = 0;
+                        let bestSrvDist = Infinity;
+                        serviceCards.forEach((card, idx) => {
+                            const rect = card.getBoundingClientRect();
+                            const dist = Math.abs(rect.top + rect.height * 0.35 - midY);
+                            if (dist < bestSrvDist) {
+                                bestSrvDist = dist;
+                                activeSrvIdx = idx;
+                            }
+                        });
+                        serviceCards.forEach((card, idx) => card.classList.toggle('active-service', idx === activeSrvIdx));
+                        if (activeServiceNumEl) activeServiceNumEl.textContent = servicesData[activeSrvIdx].num;
+                        if (activeServiceRailEl) activeServiceRailEl.style.width = `${((activeSrvIdx + 1) / servicesData.length) * 100}%`;
+                        if (activeServiceLabelEl) activeServiceLabelEl.textContent = servicesData[activeSrvIdx].title;
+                    }
+
+                    // Track active FAQ question (01 -> 12)
+                    if (faqCards.length) {
+                        let activeFaqIdx = 0;
+                        let bestFaqDist = Infinity;
+                        faqCards.forEach((card, idx) => {
+                            const rect = card.getBoundingClientRect();
+                            const dist = Math.abs(rect.top + rect.height * 0.3 - midY);
+                            if (dist < bestFaqDist) {
+                                bestFaqDist = dist;
+                                activeFaqIdx = idx;
+                            }
+                        });
+                        if (activeFaqNumEl) activeFaqNumEl.textContent = String(activeFaqIdx + 1).padStart(2, '0');
+                        if (faqVerticalRailEl) faqVerticalRailEl.style.height = `${((activeFaqIdx + 1) / faqCards.length) * 100}%`;
+                    }
+                }
+
+                // ==================== 11. UNIFIED rAF SCROLL LOOP ====================
+                let scrollTicking = false;
+                function onScrollFrame() {
+                    updateMorphNavbar();
+                    updateStackDepthEffect();
+                    updateStickyTrackers();
+                    scrollTicking = false;
+                }
+                window.addEventListener('scroll', () => {
+                    if (!scrollTicking) {
+                        scrollTicking = true;
+                        requestAnimationFrame(onScrollFrame);
+                    }
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    measureHeroNavAnchor();
+                    onScrollFrame();
+                });
+                if (typeof ResizeObserver !== 'undefined' && heroNavAnchor) {
+                    new ResizeObserver(() => {
+                        measureHeroNavAnchor();
+                        onScrollFrame();
+                    }).observe(heroNavAnchor);
+                }
+                window.addEventListener('load', () => {
+                    fitHeroWordmark();
+                    measureHeroNavAnchor();
+                    onScrollFrame();
+                });
+                setTimeout(() => {
+                    measureHeroNavAnchor();
+                    onScrollFrame();
+                }, 120);
+
+                // ==================== 12. CASE STUDY LIGHTBOX MODAL ====================
+                function populateModal(idx) {
+                    const p = projects[idx];
+                    if (!p) return;
+                    currentModalIndex = idx;
+                    document.getElementById('modal-index').textContent = p.num;
+                    document.getElementById('modal-category').textContent = p.category;
+                    document.getElementById('modal-title').textContent = p.title;
+                    document.getElementById('modal-tagline').textContent = p.tagline;
+                    document.getElementById('modal-role').textContent = p.role;
+                    document.getElementById('modal-metric').textContent = p.metric;
+                    document.getElementById('modal-overview').textContent = p.overview;
+                    document.getElementById('modal-solution').textContent = p.solution;
+                    document.getElementById('modal-preview').innerHTML = p.preview;
+                    document.getElementById('modal-stack').innerHTML = p.stack
+                        .map((s) => `<span class="px-3 py-1 rounded-full border border-hairline bg-paper meta-mono text-muted" style="font-size: 10px;">${s}</span>`)
+                        .join('');
+                }
+
+                function openModal(idx) {
+                    populateModal(idx);
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    requestAnimationFrame(() => {
+                        modalBackdrop.classList.remove('opacity-0');
+                        modalDialog.classList.remove('scale-95', 'opacity-0');
+                    });
+                    document.body.style.overflow = 'hidden';
+                }
+
+                document.getElementById('modal-close').addEventListener('click', closeModal);
+                modalBackdrop.addEventListener('click', closeModal);
+                document.getElementById('modal-prev').addEventListener('click', () => populateModal((currentModalIndex - 1 + projects.length) % projects.length));
+                document.getElementById('modal-next').addEventListener('click', () => populateModal((currentModalIndex + 1) % projects.length));
+
+                // ==================== 13. FOOTER EDGE-TO-EDGE AMBER SPOTLIGHT ====================
+                const wordmarkSvg = document.getElementById('footer-wordmark-svg');
+                const spotlightGrad = document.getElementById('shashi-amber-spotlight');
+                const wordmarkGlow = document.getElementById('wordmark-glow-text');
+
+                if (wordmarkSvg && spotlightGrad && wordmarkGlow) {
+                    wordmarkSvg.addEventListener('mousemove', (e) => {
+                        const rect = wordmarkSvg.getBoundingClientRect();
+                        const svgX = ((e.clientX - rect.left) / rect.width) * 1000;
+                        const svgY = ((e.clientY - rect.top) / rect.height) * 170;
+                        spotlightGrad.setAttribute('cx', svgX.toFixed(1));
+                        spotlightGrad.setAttribute('cy', svgY.toFixed(1));
+                        wordmarkGlow.setAttribute('opacity', '1');
+                    });
+                    wordmarkSvg.addEventListener('mouseleave', () => wordmarkGlow.setAttribute('opacity', '0'));
+                }
+
+                // ==================== 14. COPY EMAIL, PROJECT TYPE PILLS, CONTACT FORM & TOAST ====================
+                let toastTimer;
+                function showToast(msg) {
+                    const toast = document.getElementById('toast');
+                    document.getElementById('toast-msg').textContent = msg;
+                    toast.classList.remove('translate-y-10', 'opacity-0');
+                    toast.classList.add('translate-y-0', 'opacity-100');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => {
+                        toast.classList.add('translate-y-10', 'opacity-0');
+                        toast.classList.remove('translate-y-0', 'opacity-100');
+                    }, 2600);
+                }
+
+                function copyEmail() {
+                    const ta = document.createElement('textarea');
+                    ta.value = 'shashi@hyperxshashi.dev';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Copied shashi@hyperxshashi.dev');
+                    } catch (err) {
+                        showToast('Could not copy email');
+                    }
+                    document.body.removeChild(ta);
+                }
+                document.querySelectorAll('.copy-email-trigger').forEach((btn) => btn.addEventListener('click', copyEmail));
+
+                let selectedProjectType = 'Portfolio';
+                const typePills = document.querySelectorAll('.type-pill');
+                typePills.forEach((pill) => {
+                    pill.addEventListener('click', () => {
+                        selectedProjectType = pill.dataset.type;
+                        typePills.forEach((p) => {
+                            const active = p === pill;
+                            p.classList.toggle('bg-amberbrand', active);
+                            p.classList.toggle('text-white', active);
+                            p.classList.toggle('border-amberbrand', active);
+                            p.classList.toggle('bg-paper', !active);
+                            p.classList.toggle('text-muted', !active);
+                            p.classList.toggle('border-hairline', !active);
+                        });
+                    });
+                });
+
+                const focusFormBtn = document.getElementById('focus-contact-form-btn');
+                if (focusFormBtn) {
+                    focusFormBtn.addEventListener('click', () => {
+                        const nameInput = document.getElementById('c-name');
+                        if (nameInput) nameInput.focus();
+                    });
+                }
+
+                const contactForm = document.getElementById('contact-form');
+                const contactSuccessState = document.getElementById('contact-success-state');
+                const contactSuccessText = document.getElementById('contact-success-text');
+                const resetContactFormBtn = document.getElementById('reset-contact-form-btn');
+
+                if (contactForm) {
+                    contactForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const name = document.getElementById('c-name').value.trim();
+                        const email = document.getElementById('c-email').value.trim();
+                        const budget = document.getElementById('c-budget').value;
+                        const brief = document.getElementById('c-brief').value.trim();
+                        if (!name || !email || !brief) { showToast('Please fill out all required fields'); return; }
+                        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email'); return; }
+
+                        contactForm.classList.add('hidden');
+                        contactSuccessText.textContent = `Thanks, ${name}! Your ${selectedProjectType} (${budget}) brief is in—I’ll reply to ${email} within 24 hours.`;
+                        contactSuccessState.classList.remove('hidden');
+                        contactForm.reset();
+                        showToast('Message sent!');
+                    });
+                }
+
+                if (resetContactFormBtn) {
+                    resetContactFormBtn.addEventListener('click', () => {
+                        contactSuccessState.classList.add('hidden');
+                        contactForm.classList.remove('hidden');
+                    });
+                }
+
+                // ==================== 15. KEYBOARD & SCROLL REVEAL ====================
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (modal && !modal.classList.contains('hidden')) closeModal();
+                        if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) closeMobileMenu();
+                    } else if (modal && !modal.classList.contains('hidden') && e.key === 'ArrowRight') {
+                        populateModal((currentModalIndex + 1) % projects.length);
+                    } else if (modal && !modal.classList.contains('hidden') && e.key === 'ArrowLeft') {
+                        populateModal((currentModalIndex - 1 + projects.length) % projects.length);
+                    }
+                });
+
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) entry.target.classList.add('visible');
+                    });
+                }, { threshold: 0.08 });
+                document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+            })();
+    </script>
+</body>
+
+</html>
