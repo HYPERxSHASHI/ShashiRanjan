@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shashi—Full-Stack Web Developer &amp; UI Designer</title>
+    <title>Shashi (@HYPERxSHASHI) — Full-Stack Web Developer &amp; UI Designer</title>
     <meta name="description" content="Portfolio of Shashi (@HYPERxSHASHI) — Full-Stack Web Developer &amp; UI Designer crafting fast, tactile websites, storefronts, and web apps.">
     <meta property="og:title" content="Shashi (@HYPERxSHASHI) — Web Developer &amp; UI Designer">
     <meta property="og:description" content="Fast, modern websites and interactive web apps crafted from scratch by Shashi.">
@@ -67,6 +67,9 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             font-weight: 600;
+        }
+        .handwritten-note {
+            font-family: 'Caveat', cursive;
         }
 
         /* ==================== HAND-DRAWN DOODLES PRELOADER ==================== */
@@ -148,7 +151,6 @@
             50% { transform: rotate(1.2deg); }
         }
 
-        /* Cute doodle wink on finish */
         .doodle-eye-right {
             transform-box: fill-box;
             transform-origin: center;
@@ -166,7 +168,6 @@
             transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* Steam rising from coffee cup */
         .doodle-steam {
             animation: steamRise 1.6s ease-in-out infinite;
         }
@@ -263,15 +264,12 @@
             inset: 0;
             opacity: 0;
         }
-        /* Right arrow */
         .ka-right .ka-secondary { transform: translateX(-115%); }
         .arrow-trigger:hover .ka-right .ka-primary { transform: translateX(115%); opacity: 0; }
         .arrow-trigger:hover .ka-right .ka-secondary { transform: translateX(0); opacity: 1; }
-        /* Diagonal arrow */
         .ka-diag .ka-secondary { transform: translate(-100%, 100%); }
         .arrow-trigger:hover .ka-diag .ka-primary { transform: translate(100%, -100%); opacity: 0; }
         .arrow-trigger:hover .ka-diag .ka-secondary { transform: translate(0, 0); opacity: 1; }
-        /* Up arrow */
         .ka-up .ka-secondary { transform: translateY(115%); }
         .arrow-trigger:hover .ka-up .ka-primary { transform: translateY(-115%); opacity: 0; }
         .arrow-trigger:hover .ka-up .ka-secondary { transform: translateY(0); opacity: 1; }
@@ -327,6 +325,54 @@
             transform: scaleY(0.08);
         }
 
+        /* ==================== TILTED CROSSED SIDEWAYS-V (<) DUAL MARQUEE RIBBONS ==================== */
+        #marquee-stage {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            --ribbon-tilt: 4.8deg;
+            min-height: 210px;
+            display: flex;
+            align-items: center;
+        }
+        @media (min-width: 640px) {
+            #marquee-stage {
+                --ribbon-tilt: 3.9deg;
+                min-height: 235px;
+            }
+        }
+        @media (min-width: 1024px) {
+            #marquee-stage {
+                --ribbon-tilt: 3.3deg;
+                min-height: 265px;
+            }
+        }
+        .marquee-ribbon-band {
+            position: absolute;
+            top: 50%;
+            left: -8%;
+            width: 116%;
+            transform-origin: 20% 50%;
+            overflow: hidden;
+        }
+        /* First Ribbon (Top / Front): Left side UP, Right side DOWN (\) */
+        .marquee-band-primary {
+            z-index: 20;
+            transform: translateY(calc(-50% - 6px)) rotate(var(--ribbon-tilt));
+            box-shadow: 0 22px 48px -18px rgba(20, 18, 16, 0.48);
+        }
+        /* Second Ribbon (Underneath): Cuts vertically beneath Ribbon 1 on the left side, angling UP toward the right (/) to form < */
+        .marquee-band-secondary {
+            z-index: 10;
+            transform: translateY(calc(-50% + 12px)) rotate(calc(var(--ribbon-tilt) * -1));
+            box-shadow: 0 18px 40px -18px rgba(200, 109, 24, 0.38);
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
+
         /* ==================== SCROLL-STACKING WORK DECK ==================== */
         .stack-card-wrapper {
             position: sticky;
@@ -337,6 +383,40 @@
             transform-origin: top center;
             transition: transform 0.25s ease-out, filter 0.25s ease-out, box-shadow 0.3s ease;
             will-change: transform, filter;
+        }
+
+        /* ==================== DRAGGABLE TESTIMONIAL / COLLABORATOR CARD STACK ==================== */
+        #testimonial-stage {
+            position: relative;
+            height: 350px;
+            touch-action: pan-y;
+        }
+        @media (min-width: 640px) {
+            #testimonial-stage { height: 340px; }
+        }
+        .t-card {
+            position: absolute;
+            inset: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform, opacity;
+            transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.35s ease;
+        }
+        .t-card.is-dragging {
+            transition: none !important;
+            cursor: grabbing !important;
+        }
+        .doodle-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 84px;
+            height: 24px;
+            background: rgba(224, 136, 46, 0.28);
+            border: 1px dashed rgba(212, 120, 34, 0.45);
+            backdrop-filter: blur(2px);
+            transform: translateX(-50%) rotate(-2.5deg);
+            pointer-events: none;
         }
 
         /* ==================== BUTTERY FAQ ACCORDION ==================== */
@@ -406,14 +486,113 @@
             opacity: var(--glow-op, 0);
             transition: opacity 0.3s ease;
         }
+
+        /* ==================== TACTILE PAPER-GRAIN STATIONERY OVERLAY ==================== */
+        #paper-grain-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 55;
+            opacity: 0.036;
+            mix-blend-mode: multiply;
+        }
+
+        /* ==================== SCROLL-DRAWN DOODLE INK HIGHLIGHTS ==================== */
+        .doodle-ink-path {
+            stroke-dasharray: 520;
+            stroke-dashoffset: 520;
+            transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+        }
+        .reveal.visible .doodle-ink-path {
+            stroke-dashoffset: 0;
+        }
+        .doodle-note-arrow {
+            stroke-dasharray: 180;
+            stroke-dashoffset: 180;
+            transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+        }
+        .reveal.visible .doodle-note-arrow {
+            stroke-dashoffset: 0;
+        }
+
+        /* ==================== MAGNETIC PILL BUTTONS ==================== */
+        .magnetic-btn {
+            will-change: transform;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ==================== CONTEXT-AWARE FLOATING PILL CURSOR (DESKTOP) ==================== */
+        #smart-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 80;
+            pointer-events: none;
+            padding: 7px 14px;
+            border-radius: 9999px;
+            background: #141210;
+            color: #F6F4EF;
+            border: 1px solid rgba(224, 136, 46, 0.55);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            box-shadow: 0 14px 32px -10px rgba(20, 18, 16, 0.45);
+            opacity: 0;
+            transform: translate3d(-100px, -100px, 0) scale(0.72);
+            transition: opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+            will-change: transform, opacity;
+        }
+        #smart-cursor.is-active {
+            opacity: 1;
+        }
+        #smart-cursor.is-accent {
+            background: #E0882E;
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+        }
+        @media (pointer: coarse) {
+            #smart-cursor { display: none !important; }
+        }
     </style>
 </head>
 <body id="top" class="selection:bg-amberbrand selection:text-white">
 
+    <!-- ==================== TACTILE PAPER-GRAIN STATIONERY OVERLAY ==================== -->
+    <svg id="paper-grain-overlay" aria-hidden="true">
+        <filter id="paper-grain-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paper-grain-filter)"/>
+    </svg>
+
+    <!-- ==================== CONTEXT-AWARE DESKTOP HOVER CURSOR ==================== -->
+    <div id="smart-cursor" aria-hidden="true">VIEW ↗</div>
+
+    <!-- ==================== FLOATING SYNTHESIZED UI SOUND (SFX) TOGGLE ==================== -->
+    <div id="floating-utility-dock" class="fixed bottom-5 left-5 z-[52] flex flex-wrap items-center gap-2 max-w-[calc(100vw-40px)]">
+        <!-- Synthesized Web Audio SFX Toggle -->
+        <button id="sfx-toggle-btn" type="button" aria-pressed="false" aria-label="Toggle subtle UI sound effects" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/92 hover:bg-white backdrop-blur-xl border border-hairline hover:border-amberbrand text-charcoal font-mono text-[10px] font-bold tracking-wider uppercase shadow-[0_12px_28px_-10px_rgba(20,18,16,0.22)] transition-all duration-300 cursor-pointer">
+            <span id="sfx-dot" class="w-2 h-2 rounded-full bg-muted/45 transition-colors"></span>
+            <svg id="sfx-icon" class="w-3.5 h-3.5 text-charcoal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line id="sfx-mute-x1" x1="23" y1="9" x2="17" y2="15"></line>
+                <line id="sfx-mute-x2" x1="17" y1="9" x2="23" y2="15"></line>
+                <path id="sfx-wave-1" class="hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path id="sfx-wave-2" class="hidden" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="sfx-label">SFX: OFF</span>
+        </button>
+    </div>
+
     <!-- ==================== HAND-DRAWN SVG DOODLES PRELOADER SCREEN ==================== -->
     <div id="doodle-loader" role="status" aria-live="polite" aria-label="Loading Shashi's portfolio">
         <div class="doodle-stage-wrap flex flex-col items-center justify-center max-w-md w-full">
-            <!-- Custom Hand-Drawn Ink-Style Doodle Illustration -->
             <svg viewBox="0 0 380 250" class="w-full max-w-[340px] sm:max-w-[380px] h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <!-- Orbiting Doodle 1: Top-Left Hand-Drawn </> Code Brackets -->
                 <g class="doodle-float-a">
@@ -478,10 +657,10 @@
                 </g>
             </svg>
 
-            <!-- Handwritten / Playful Progress Strip -->
+            <!-- Handwritten Progress Strip -->
             <div class="w-full max-w-[300px] sm:max-w-[340px] mt-2 space-y-2.5">
                 <div class="flex items-center justify-between font-mono text-[11px] font-semibold tracking-wider text-charcoal">
-                    <span id="doodle-status-text" class="text-charcoal text-lg leading-none" style="font-family: 'Caveat', cursive;">doodling layouts...</span>
+                    <span id="doodle-status-text" class="handwritten-note text-charcoal text-lg leading-none">doodling layouts...</span>
                     <span id="doodle-percent" class="text-amberdeep tabular-nums">00%</span>
                 </div>
 
@@ -500,7 +679,6 @@
     </div>
 
     <!-- ==================== REUSABLE 3D ILLUSTRATED AVATAR MINI-BUST SYMBOL ==================== -->
-    <!-- Kept out of display:none so SVG linearGradients render reliably across all browsers -->
     <svg aria-hidden="true" width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;">
         <defs>
             <linearGradient id="miniBgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
@@ -576,7 +754,7 @@
     </header>
 
     <!-- ==================== MOBILE FLOATING PILL TOP BAR (< 1024px) ==================== -->
-    <header class="lg:hidden fixed top-3.5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md rounded-full bg-white/92 backdrop-blur-xl border border-hairline shadow-[0_14px_34px_-14px_rgba(20,18,16,0.2)] px-3.5 py-2 flex items-center justify-between">
+    <header class="lg:hidden fixed top-3.5 left-1/2 -translate-x-1/2 z-[45] w-[92%] max-w-md rounded-full bg-white/92 backdrop-blur-xl border border-hairline shadow-[0_14px_34px_-14px_rgba(20,18,16,0.2)] px-3.5 py-2 flex items-center justify-between">
         <a href="#top" class="roll-trigger flex items-center gap-2">
             <span class="avatar-3d-badge w-7 h-7 rounded-full bg-amberbrand/15 border border-amberbrand/40 overflow-hidden flex items-center justify-center shrink-0">
                 <svg class="w-full h-full" aria-hidden="true"><use href="#shashi-3d-avatar-mini"></use></svg>
@@ -593,7 +771,7 @@
     </header>
 
     <!-- ==================== MOBILE SLIDE-OUT DRAWER ==================== -->
-    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-paper/98 backdrop-blur-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden">
+    <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-paper/98 backdrop-blur-2xl p-6 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden">
         <div class="flex items-center justify-between">
             <span class="font-extrabold text-lg text-charcoal">Shashi<span class="text-amberbrand">.</span></span>
             <button id="mobile-menu-close" type="button" aria-label="Close menu" class="w-10 h-10 rounded-full border border-hairline bg-white text-charcoal font-mono text-sm cursor-pointer">✕</button>
@@ -667,35 +845,25 @@
                                     </linearGradient>
                                 </defs>
 
-                                <!-- Jacket Shoulders & Collar (Flush to bottom y=430) -->
                                 <path d="M24 430 C38 345, 92 304, 158 282 L262 282 C328 304, 382 345, 396 430 Z" fill="url(#jacketMain)"/>
                                 <path d="M150 278 L120 308 L174 430 L206 430 L172 302 Z" fill="#2A2623"/>
                                 <path d="M270 278 L300 308 L246 430 L214 430 L248 302 Z" fill="#231F1D"/>
                                 <path d="M36 428 C48 354, 96 314, 152 292" stroke="#F4AC58" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
 
-                                <!-- Neck -->
                                 <path d="M174 226 L174 294 C174 312, 246 312, 246 294 L246 226 Z" fill="url(#neckShade)"/>
-
-                                <!-- Ears -->
                                 <ellipse cx="144" cy="176" rx="14" ry="20" fill="#C98055"/>
                                 <ellipse cx="276" cy="174" rx="13" ry="19" fill="#BA7248"/>
 
-                                <!-- Head / Face Contour -->
                                 <path d="M146 138 C146 84, 274 84, 276 138 C279 180, 272 216, 256 238 C242 256, 220 266, 204 265 C180 264, 152 242, 148 206 Z" fill="url(#skinMain)"/>
-
-                                <!-- Cheek Warmth -->
                                 <ellipse cx="174" cy="196" rx="16" ry="9" fill="#D87354" fill-opacity="0.22"/>
                                 <ellipse cx="244" cy="194" rx="15" ry="8" fill="#D87354" fill-opacity="0.18"/>
 
-                                <!-- Stylish Voluminous Dark Hair -->
                                 <path d="M140 166 C132 126, 138 74, 178 52 C214 32, 266 42, 286 78 C298 100, 294 134, 278 156 C276 128, 264 106, 242 98 C216 88, 182 100, 164 118 C154 128, 148 148, 146 168 Z" fill="url(#hairShine)"/>
                                 <path d="M178 56 C198 44, 224 44, 242 54 C224 54, 202 58, 184 68 Z" fill="#F6F4EF" fill-opacity="0.18"/>
 
-                                <!-- Eyebrows -->
                                 <path d="M168 150 C178 144, 192 144, 200 150" stroke="#141210" stroke-width="6" stroke-linecap="round"/>
                                 <path d="M222 149 C232 143, 246 143, 254 149" stroke="#141210" stroke-width="5.6" stroke-linecap="round"/>
 
-                                <!-- Live Mouse-Tracking Eyes + Natural Blink -->
                                 <g class="avatar-eye-lid">
                                     <ellipse cx="185" cy="168" rx="13" ry="8.5" fill="#FFFFFF"/>
                                     <g id="avatar-pupil-left">
@@ -711,10 +879,7 @@
                                     </g>
                                 </g>
 
-                                <!-- Nose -->
                                 <path d="M210 172 C214 186, 217 196, 210 202 C205 205, 199 203, 197 200" stroke="#9B5836" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-                                <!-- Confident Subtle Smile & Groomed Beard Shadow -->
                                 <path d="M162 214 C166 244, 188 262, 210 262 C234 262, 254 244, 258 214 C250 232, 232 246, 210 246 C188 246, 170 232, 162 214 Z" fill="#1B1715" fill-opacity="0.88"/>
                                 <path d="M192 222 C204 230, 222 229, 232 220" stroke="#70361E" stroke-width="3.2" stroke-linecap="round"/>
                             </svg>
@@ -728,14 +893,14 @@
                         — FULL-STACK WEB DEVELOPER &amp; UI DESIGNER
                     </p>
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <a href="#work" class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white text-charcoal text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-shadow">
+                        <a href="#work" class="magnetic-btn arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white text-charcoal text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-shadow">
                             <span class="roll-link roll-on-btn-white"><span class="roll-link-track"><span class="roll-link-primary">View my work</span><span class="roll-link-secondary">View my work</span></span></span>
                             <span class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
                                 <span class="ka-primary">→</span>
                                 <span class="ka-secondary">→</span>
                             </span>
                         </a>
-                        <a href="#contact" class="roll-link roll-on-orange px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-colors">
+                        <a href="#contact" class="magnetic-btn roll-link roll-on-orange px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-colors">
                             <span class="roll-link-track"><span class="roll-link-primary">Get in touch</span><span class="roll-link-secondary">Get in touch</span></span>
                         </a>
                     </div>
@@ -744,10 +909,8 @@
 
             <!-- RIGHT FLOATING WHITE PANEL -->
             <aside class="lg:col-span-4 bg-white rounded-[24px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-8 shadow-xl relative z-20">
-                <!-- Desktop Nav Alignment Anchor (occupied by #morph-nav at scrollY = 0) -->
                 <div id="hero-nav-anchor" class="hidden lg:block h-10 w-full"></div>
 
-                <!-- Intro Headline -->
                 <div class="space-y-4 my-auto">
                     <h2 class="text-3xl sm:text-[2.15rem] xl:text-[2.35rem] font-extrabold text-charcoal leading-[1.12] tracking-tight">
                         Hi, I’m <span class="text-amberdeep">Shashi.</span> I build <span class="text-amberdeep">fast, modern</span> websites for brands, founders and creators.
@@ -772,7 +935,7 @@
                     <p class="text-xs text-muted font-medium">
                         Freelance &amp; collaborations · <span class="text-charcoal font-semibold">India &amp; worldwide</span>
                     </p>
-                    <a href="#contact" class="arrow-trigger roll-trigger w-full flex items-center justify-between pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-bold transition-colors duration-300">
+                    <a href="#contact" class="magnetic-btn arrow-trigger roll-trigger w-full flex items-center justify-between pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-bold transition-colors duration-300">
                         <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span class="roll-link-primary">Start a project</span><span class="roll-link-secondary">Start a project</span></span></span>
                         <span class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
                             <span class="ka-primary">→</span>
@@ -788,7 +951,14 @@
     <section class="py-16 sm:py-24 px-5 sm:px-6 lg:px-10 border-b border-hairline">
         <div class="max-w-7xl mx-auto space-y-10 reveal">
             <blockquote class="editorial-serif text-3xl sm:text-5xl lg:text-[3.7rem] text-charcoal max-w-4xl leading-[1.08]">
-                “A website is the first meeting with most of your visitors. <em class="italic text-amberdeep">I make sure it goes well.</em>”
+                “A website is the first meeting with most of your visitors.
+                <em class="italic text-amberdeep relative inline-block pb-2">
+                    I make sure it goes well.
+                    <svg viewBox="0 0 360 22" preserveAspectRatio="none" class="absolute left-0 -bottom-1 w-full h-3.5 sm:h-4 overflow-visible pointer-events-none" fill="none" aria-hidden="true">
+                        <path class="doodle-ink-path" d="M4 13 C68 4, 134 18, 206 9 C264 2, 316 14, 356 7" stroke="#E0882E" stroke-width="4.2" stroke-linecap="round"/>
+                        <path class="doodle-ink-path" style="transition-delay: 0.45s;" d="M22 18 C110 12, 226 19, 338 13" stroke="#E0882E" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </em>”
             </blockquote>
 
             <div id="tech-stack-pills" class="flex flex-wrap gap-2.5">
@@ -803,7 +973,7 @@
         </div>
     </section>
 
-    <!-- ==================== 01 / ABOUT SECTION (50/50 SPLIT — BEFORE WORK) ==================== -->
+    <!-- ==================== 01 / ABOUT SECTION ==================== -->
     <section id="about" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-white">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -811,7 +981,6 @@
                 <!-- LEFT HALF: Warm Golden-Orange Framed Portrait -->
                 <div class="reveal">
                     <div class="relative max-w-md mx-auto lg:mx-0 w-full aspect-[4/5] max-h-[520px] rounded-[26px] hero-amber-bg overflow-hidden shadow-xl">
-                        <!-- Editorial Corner Crop Marks -->
                         <span class="absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-white/55 z-30 pointer-events-none"></span>
                         <span class="absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-white/55 z-30 pointer-events-none"></span>
                         <span class="absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-white/55 z-30 pointer-events-none"></span>
@@ -827,7 +996,6 @@
                             <span>@HYPERxSHASHI</span>
                         </a>
 
-                        <!-- Stylized Editorial Portrait in About -->
                         <div id="about-portrait-placeholder" class="w-full h-full flex items-end justify-center pt-12 relative z-10 transition-opacity duration-500">
                             <svg viewBox="0 0 360 390" class="w-full h-full" fill="none">
                                 <text x="180" y="138" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.22" font-family="Anton, sans-serif" font-size="112" letter-spacing="2">SHASHI</text>
@@ -868,7 +1036,6 @@
                         </p>
                     </div>
 
-                    <!-- 2x2 Focus Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="p-4 rounded-2xl bg-paper border border-hairline">
                             <span class="meta-mono text-amberdeep block mb-1" style="font-size: 10px;">01 · Speed</span>
@@ -889,7 +1056,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#work" class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors duration-300">
+                        <a href="#work" class="magnetic-btn arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors duration-300">
                             <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span class="roll-link-primary">Explore selected work</span><span class="roll-link-secondary">Explore selected work</span></span></span>
                             <span class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
                                 <span class="ka-primary">→</span>
@@ -906,10 +1073,80 @@
         </div>
     </section>
 
+    <!-- ==================== TILTED CROSSED SIDEWAYS-V (<) DUAL MARQUEE RIBBONS ==================== -->
+    <div id="marquee-stage" class="bg-paper border-y border-hairline/70" aria-label="Capabilities marquee">
+        <!-- SECOND RIBBON (Behind & Beneath on Left, Angled UP to Right / ) -->
+        <div class="marquee-ribbon-band marquee-band-secondary bg-gradient-to-r from-[#D47822] via-[#E0882E] to-[#E79338] text-charcoal py-4 sm:py-4.5 border-y border-charcoal/20">
+            <div id="marquee-track-secondary" class="marquee-track items-center">
+                <div class="marquee-half flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0">
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">CUSTOM CODE</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Fast Loads</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">RESPONSIVE UI</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Brand Systems</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">TAILWIND &amp; JS</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Pixel Craft</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                </div>
+                <div class="marquee-half flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0" aria-hidden="true">
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">CUSTOM CODE</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Fast Loads</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">RESPONSIVE UI</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Brand Systems</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                    <span class="font-display text-xl sm:text-3xl tracking-wider uppercase text-charcoal">TAILWIND &amp; JS</span>
+                    <span class="text-white text-lg">✦</span>
+                    <span class="editorial-serif italic text-2xl sm:text-4xl text-white">Pixel Craft</span>
+                    <span class="text-charcoal text-lg">✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIRST RIBBON (Front & Higher on Left, Angled DOWN to Right \ ) -->
+        <div class="marquee-ribbon-band marquee-band-primary bg-charcoal text-paper py-4 sm:py-5 border-y border-white/15">
+            <div id="marquee-track-primary" class="marquee-track items-center">
+                <div class="marquee-half flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0">
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">WEB DESIGN</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">React &amp; Vite</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">MOTION CRAFT</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">Storefronts</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">UI DIRECTION</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">Interactive Apps</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                </div>
+                <div class="marquee-half flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 shrink-0" aria-hidden="true">
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">WEB DESIGN</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">React &amp; Vite</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">MOTION CRAFT</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">Storefronts</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-white">UI DIRECTION</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                    <span class="editorial-serif italic text-3xl sm:text-4xl text-amberbright">Interactive Apps</span>
+                    <span class="text-amberbrand text-xl">✦</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== 02 / SELECTED WORK (CURATED SCROLL-STACKING CARD DECK) ==================== -->
-    <section id="work" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-paper border-t border-hairline">
+    <section id="work" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-paper">
         <div class="max-w-7xl mx-auto">
-            <!-- Section Header + Dynamic Filters + Pinned Filter -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 reveal">
                 <div class="space-y-3">
                     <span class="meta-mono text-amberdeep block">02 / SELECTED WORK</span>
@@ -919,6 +1156,13 @@
                     <p class="text-sm sm:text-[15px] text-muted max-w-xl">
                         Scroll smoothly to watch each build layer into the deck. Pin your favorites or click any card to inspect its breakdown, live link, and source code.
                     </p>
+                    <div class="inline-flex items-center gap-2 pt-1 text-amberdeep">
+                        <span class="handwritten-note text-xl sm:text-2xl -rotate-2 inline-block">psst — click or pin any card!</span>
+                        <svg viewBox="0 0 64 28" class="w-12 h-6 overflow-visible" fill="none" aria-hidden="true">
+                            <path class="doodle-note-arrow" d="M3 6 C22 2, 42 8, 54 22" stroke="#E0882E" stroke-width="2.4" stroke-linecap="round"/>
+                            <path class="doodle-note-arrow" style="transition-delay: 0.55s;" d="M44 22 L55 24 L54 13" stroke="#E0882E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
                 </div>
 
                 <div id="work-filter-bar" class="flex flex-wrap gap-2"></div>
@@ -944,7 +1188,7 @@
                         Whether you’re launching a brand from scratch, upgrading a slow storefront, or shipping an interactive React web app—I handle design, engineering, and launch end-to-end.
                     </p>
                     <div class="pt-2">
-                        <a href="#contact" class="arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors">
+                        <a href="#contact" class="magnetic-btn arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-semibold transition-colors">
                             <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span class="roll-link-primary">Discuss your scope</span><span class="roll-link-secondary">Discuss your scope</span></span></span>
                             <span class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
                                 <span class="ka-primary">→</span>
@@ -968,7 +1212,6 @@
                         Everything you might want to know about timelines, pricing, tech stacks, revisions, and how we collaborate.
                     </p>
 
-                    <!-- Live Sticky Reading Progress Card -->
                     <div class="p-5 rounded-2xl bg-paper border border-hairline space-y-3">
                         <div class="flex items-center justify-between font-mono text-[11px] font-semibold">
                             <span class="text-muted">FAQ PROGRESS</span>
@@ -982,6 +1225,46 @@
                 </div>
 
                 <div id="faq-accordion-list" class="lg:col-span-7 space-y-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DRAGGABLE TESTIMONIAL / COLLABORATOR CARD STACK ==================== -->
+    <section id="notes" class="py-20 sm:py-28 px-5 sm:px-6 lg:px-10 bg-paper border-t border-hairline overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+                <!-- Left Editorial Intro & Stack Controls -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <span class="meta-mono text-amberdeep block">COLLABORATOR NOTES</span>
+                    <h2 class="editorial-serif text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-[1.04]">
+                        Kind words from <em class="italic text-amberdeep">founders &amp; peers.</em>
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        What it actually feels like to ship a site together—from quick visual iterations to crisp, zero-drama launch days.
+                    </p>
+
+                    <!-- Handwritten Doodle Hint -->
+                    <div class="inline-flex items-center gap-2 text-amberdeep pt-1">
+                        <span class="handwritten-note text-xl sm:text-2xl -rotate-2 inline-block">drag or flick the top card!</span>
+                        <svg viewBox="0 0 60 24" class="w-11 h-5 overflow-visible" fill="none" aria-hidden="true">
+                            <path class="doodle-note-arrow" d="M2 16 C22 18, 40 12, 54 6" stroke="#E0882E" stroke-width="2.4" stroke-linecap="round"/>
+                            <path class="doodle-note-arrow" style="transition-delay: 0.55s;" d="M45 3 L56 6 L50 15" stroke="#E0882E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Prev / Next Stack Buttons + Counter -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <button id="t-prev-btn" type="button" aria-label="Previous note" class="w-11 h-11 rounded-full bg-white border border-hairline hover:border-amberbrand text-charcoal font-bold text-sm transition-colors cursor-pointer shadow-sm">←</button>
+                        <button id="t-next-btn" type="button" aria-label="Next note" class="w-11 h-11 rounded-full bg-charcoal hover:bg-amberdeep text-white font-bold text-sm transition-colors cursor-pointer shadow-sm">→</button>
+                        <span id="t-counter" class="font-mono text-xs font-bold text-muted pl-2 tabular-nums">01 / 04</span>
+                    </div>
+                </div>
+
+                <!-- Right Tactile Draggable Taped Card Stack -->
+                <div class="lg:col-span-7 reveal">
+                    <div id="testimonial-stage" class="max-w-xl mx-auto lg:ml-auto lg:mr-0 mt-4"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -1006,7 +1289,6 @@
                                 Have a product launch, portfolio refresh, or custom web app in mind? Share a few lines about your goals—I reply personally within 24 hours.
                             </p>
 
-                            <!-- What to Expect Checklist -->
                             <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-white/90">
                                 <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">✓</span> Clear project roadmap &amp; fixed milestone pricing</li>
                                 <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">✓</span> Direct communication—no agency middlemen</li>
@@ -1016,7 +1298,7 @@
 
                         <div class="space-y-4">
                             <div>
-                                <a href="mailto:shashi@hyperxshashi.dev" class="contact-email-link arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white text-charcoal text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-shadow">
+                                <a href="mailto:shashi@hyperxshashi.dev" class="magnetic-btn contact-email-link arrow-trigger roll-trigger inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white text-charcoal text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl transition-shadow">
                                     <span class="roll-link roll-on-btn-white"><span class="roll-link-track"><span class="roll-link-primary">Write to me</span><span class="roll-link-secondary">Write to me</span></span></span>
                                     <span class="kinetic-arrow ka-right w-7 h-7 rounded-full bg-amberbrand text-white text-xs font-bold">
                                         <span class="ka-primary">→</span>
@@ -1025,14 +1307,13 @@
                                 </a>
                             </div>
 
-                            <!-- Direct Email & Location Card -->
                             <div class="rounded-[20px] bg-charcoal/25 backdrop-blur-md border border-white/25 p-5 space-y-3.5">
                                 <div class="flex flex-wrap items-center justify-between gap-3">
                                     <div>
                                         <span class="font-mono text-[10px] uppercase tracking-widest text-white/70 block">Direct Email</span>
-                                        <a href="mailto:shashi@hyperxshashi.dev" class="contact-email-link font-mono text-sm sm:text-base font-semibold text-white hover:text-[#FFF3E0] transition-colors">shashi@hyperxshashi.dev</a>
+                                        <a href="mailto:shashi@hyperxshashi.dev" data-cursor="EMAIL ↗" class="contact-email-link font-mono text-sm sm:text-base font-semibold text-white hover:text-[#FFF3E0] transition-colors">shashi@hyperxshashi.dev</a>
                                     </div>
-                                    <button type="button" class="copy-email-trigger roll-trigger px-4 py-2 rounded-full bg-white text-charcoal hover:bg-charcoal hover:text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer shadow-sm">
+                                    <button type="button" data-cursor="COPY" class="copy-email-trigger roll-trigger px-4 py-2 rounded-full bg-white text-charcoal hover:bg-charcoal hover:text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer shadow-sm">
                                         <span class="roll-link roll-on-btn-white">
                                             <span class="roll-link-track"><span class="roll-link-primary">Copy email</span><span class="roll-link-secondary">Copy email</span></span>
                                         </span>
@@ -1056,10 +1337,31 @@
                                 <div class="space-y-2">
                                     <label class="meta-mono text-muted block" style="font-size: 10px;">What are we building?</label>
                                     <div class="flex flex-wrap gap-2" id="project-type-pills">
-                                        <button type="button" data-type="Portfolio / Brand Site" class="project-type-pill px-3.5 py-1.5 rounded-full border border-amberbrand bg-amberbrand text-white text-xs font-semibold cursor-pointer transition-colors">Portfolio / Brand Site</button>
-                                        <button type="button" data-type="Web App / React" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">Web App / React</button>
-                                        <button type="button" data-type="E-Commerce Store" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">E-Commerce Store</button>
-                                        <button type="button" data-type="UI Redesign" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">UI Redesign</button>
+                                        <button type="button" data-type="Portfolio / Brand Site" data-min-days="5" data-max-days="8" class="project-type-pill px-3.5 py-1.5 rounded-full border border-amberbrand bg-amberbrand text-white text-xs font-semibold cursor-pointer transition-colors">Portfolio / Brand Site</button>
+                                        <button type="button" data-type="Web App / React" data-min-days="12" data-max-days="18" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">Web App / React</button>
+                                        <button type="button" data-type="E-Commerce Store" data-min-days="14" data-max-days="21" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">E-Commerce Store</button>
+                                        <button type="button" data-type="UI Redesign" data-min-days="6" data-max-days="10" class="project-type-pill px-3.5 py-1.5 rounded-full border border-hairline bg-paper text-charcoal hover:border-amberbrand text-xs font-semibold cursor-pointer transition-colors">UI Redesign</button>
+                                    </div>
+                                </div>
+
+                                <!-- Live Project Scope & Timeline Estimator -->
+                                <div class="rounded-2xl bg-paper border border-hairline p-4 space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <label class="meta-mono text-muted" style="font-size: 10px;">Scope Add-Ons (Optional)</label>
+                                        <span id="estimator-tier" class="px-2.5 py-0.5 rounded-full bg-white border border-hairline font-mono text-[10px] font-bold text-amberdeep">Focused Sprint</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2" id="scope-addon-toggles">
+                                        <button type="button" data-addon="Multi-Page Architecture" data-add-min="3" data-add-max="5" aria-pressed="false" class="scope-addon-btn px-3 py-1.5 rounded-full border border-hairline bg-white text-charcoal hover:border-amberbrand text-[11px] font-semibold transition-all cursor-pointer">+ Multi-Page</button>
+                                        <button type="button" data-addon="Custom Motion & Doodles" data-add-min="2" data-add-max="4" aria-pressed="false" class="scope-addon-btn px-3 py-1.5 rounded-full border border-hairline bg-white text-charcoal hover:border-amberbrand text-[11px] font-semibold transition-all cursor-pointer">+ Custom Motion</button>
+                                        <button type="button" data-addon="Cart / Razorpay / Stripe" data-add-min="4" data-add-max="6" aria-pressed="false" class="scope-addon-btn px-3 py-1.5 rounded-full border border-hairline bg-white text-charcoal hover:border-amberbrand text-[11px] font-semibold transition-all cursor-pointer">+ Payments / Cart</button>
+                                        <button type="button" data-addon="SEO & Fast Launch" data-add-min="1" data-add-max="2" aria-pressed="false" class="scope-addon-btn px-3 py-1.5 rounded-full border border-hairline bg-white text-charcoal hover:border-amberbrand text-[11px] font-semibold transition-all cursor-pointer">+ SEO &amp; Launch</button>
+                                    </div>
+                                    <div class="pt-2.5 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+                                        <span class="inline-flex items-center gap-2 font-mono text-[10px] text-muted uppercase tracking-wider">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldlive"></span>
+                                            Estimated Timeline
+                                        </span>
+                                        <span id="estimator-timeline-badge" class="font-mono text-xs sm:text-sm font-bold text-charcoal tabular-nums">~5–8 days</span>
                                     </div>
                                 </div>
 
@@ -1075,21 +1377,11 @@
                                 </div>
 
                                 <div>
-                                    <label for="c-budget" class="meta-mono text-muted block mb-1.5" style="font-size: 10px;">Estimated Scope</label>
-                                    <select id="c-budget" class="w-full px-4 py-3 rounded-xl bg-paper border border-hairline focus:border-amberbrand focus:outline-none text-sm text-charcoal">
-                                        <option value="Quick Landing Page (1 week)">Quick Landing Page (1 week)</option>
-                                        <option value="Full Website / Portfolio (1–2 weeks)" selected>Full Website / Portfolio (1–2 weeks)</option>
-                                        <option value="Web App / Storefront (2–4 weeks)">Web App / Storefront (2–4 weeks)</option>
-                                        <option value="Ongoing Design & Dev Partner">Ongoing Design &amp; Dev Partner</option>
-                                    </select>
-                                </div>
-
-                                <div>
                                     <label for="c-brief" class="meta-mono text-muted block mb-1.5" style="font-size: 10px;">Project Brief *</label>
                                     <textarea id="c-brief" rows="4" required placeholder="Tell me about your idea, timeline, or any reference sites you love..." class="w-full px-4 py-3 rounded-xl bg-paper border border-hairline focus:border-amberbrand focus:outline-none text-sm text-charcoal resize-none"></textarea>
                                 </div>
 
-                                <button id="contact-submit-btn" type="submit" class="arrow-trigger roll-trigger w-full flex items-center justify-between pl-6 pr-2.5 py-2.5 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
+                                <button id="contact-submit-btn" type="submit" class="magnetic-btn arrow-trigger roll-trigger w-full flex items-center justify-between pl-6 pr-2.5 py-2.5 rounded-full bg-charcoal hover:bg-amberdeep text-white text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer">
                                     <span class="roll-link roll-on-btn-dark"><span class="roll-link-track"><span id="contact-submit-label" class="roll-link-primary">Send message</span><span id="contact-submit-label-hover" class="roll-link-secondary">Send message</span></span></span>
                                     <span class="kinetic-arrow ka-right w-8 h-8 rounded-full bg-amberbrand text-white text-xs font-bold">
                                         <span class="ka-primary">→</span>
@@ -1126,7 +1418,6 @@
         <div class="bg-charcoal text-paper rounded-[28px] pt-12 sm:pt-14 pb-4 overflow-hidden border border-white/5">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
                 <div class="grid grid-cols-2 md:grid-cols-12 gap-8 pb-10 border-b border-[#2A2724]">
-                    <!-- Brand Blurb with Mini 3D Avatar & Direct Email -->
                     <div class="col-span-2 md:col-span-5 space-y-4">
                         <a href="#top" class="roll-trigger inline-flex items-center gap-3">
                             <span class="avatar-3d-badge w-9 h-9 rounded-full bg-amberbrand/20 border border-amberbrand/45 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
@@ -1147,7 +1438,6 @@
                         </div>
                     </div>
 
-                    <!-- Site Navigation -->
                     <div class="md:col-span-2 space-y-2.5">
                         <span class="meta-mono text-white/40 block" style="font-size: 10px;">Site</span>
                         <div class="flex flex-col items-start gap-2 text-xs text-white/75">
@@ -1158,7 +1448,6 @@
                         </div>
                     </div>
 
-                    <!-- Services Links -->
                     <div class="md:col-span-3 space-y-2.5">
                         <span class="meta-mono text-white/40 block" style="font-size: 10px;">Services</span>
                         <div class="flex flex-col items-start gap-2 text-xs text-white/75">
@@ -1169,7 +1458,6 @@
                         </div>
                     </div>
 
-                    <!-- Connect Links -->
                     <div class="md:col-span-2 space-y-2.5">
                         <span class="meta-mono text-white/40 block" style="font-size: 10px;">Connect</span>
                         <div class="flex flex-col items-start gap-2 text-xs text-white/75">
@@ -1177,7 +1465,7 @@
                                 <span class="roll-link roll-on-dark"><span class="roll-link-track"><span class="roll-link-primary">GitHub</span><span class="roll-link-secondary">GitHub</span></span></span>
                                 <span class="kinetic-arrow ka-diag w-3.5 h-3.5 text-amberbrand"><span class="ka-primary">↗</span><span class="ka-secondary">↗</span></span>
                             </a>
-                            <button type="button" class="copy-email-trigger roll-link roll-on-dark cursor-pointer">
+                            <button type="button" data-cursor="COPY" class="copy-email-trigger roll-link roll-on-dark cursor-pointer">
                                 <span class="roll-link-track"><span class="roll-link-primary">Email</span><span class="roll-link-secondary">Copy Email</span></span>
                             </button>
                             <a href="#contact" class="roll-link roll-on-dark">
@@ -1211,7 +1499,7 @@
     </footer>
 
     <!-- ==================== CASE STUDY LIGHTBOX MODAL ==================== -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal/70 backdrop-blur-md">
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-charcoal/70 backdrop-blur-md">
         <div class="bg-white rounded-[26px] border border-hairline max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-hairline flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 font-mono text-[11px]">
@@ -1282,7 +1570,7 @@
     </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
         <div class="px-5 py-3 rounded-full bg-charcoal text-white border border-white/15 font-mono text-[11px] shadow-2xl flex items-center gap-2.5">
             <span class="w-2 h-2 rounded-full bg-amberbrand"></span>
             <span id="toast-msg">Notification</span>
@@ -1295,14 +1583,16 @@
         'use strict';
 
         // ==================== 0. CENTRALIZED SITE CONFIGURATION ====================
-        // Update your Gmail, Web3Forms key, or set preloaderOncePerSession: true before deploying live:
         const SITE_CONFIG = {
             githubUsername: 'HYPERxSHASHI',
             email: 'shashi@hyperxshashi.dev',
             web3formsKey: '', // Optional: Paste free key from https://web3forms.com/
-            preloaderOncePerSession: false, // Set to true before deploying if returning visitors should only see the doodle intro once per session
+            preloaderOncePerSession: false, // Flip to true before deploying if returning visitors should see the intro once per session
             locationLabel: 'India · Working worldwide'
         };
+
+        const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        const smartCursor = document.getElementById('smart-cursor');
 
         function clamp01(v) {
             return Math.max(0, Math.min(1, v));
@@ -1329,6 +1619,132 @@
             });
         }
         applyConfiguredEmail(SITE_CONFIG.email);
+
+        // ==================== 0.5 SYNTHESIZED WEB AUDIO UI SOUND EFFECTS ====================
+        let sfxEnabled = false;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        const sfx = {
+            tick() {
+                if (!sfxEnabled) return;
+                try {
+                    const ctx = getAudioCtx();
+                    if (!ctx) return;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(720, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.028);
+                    gain.gain.setValueAtTime(0.032, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.03);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.032);
+                } catch (err) {}
+            },
+            pop() {
+                if (!sfxEnabled) return;
+                try {
+                    const ctx = getAudioCtx();
+                    if (!ctx) return;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(380, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(640, ctx.currentTime + 0.065);
+                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.075);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                } catch (err) {}
+            },
+            click() {
+                if (!sfxEnabled) return;
+                try {
+                    const ctx = getAudioCtx();
+                    if (!ctx) return;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.04);
+                    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.045);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.05);
+                } catch (err) {}
+            },
+            chime() {
+                if (!sfxEnabled) return;
+                try {
+                    const ctx = getAudioCtx();
+                    if (!ctx) return;
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        const t = ctx.currentTime + idx * 0.055;
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, t);
+                        gain.gain.setValueAtTime(0.04, t);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(t);
+                        osc.stop(t + 0.25);
+                    });
+                } catch (err) {}
+            }
+        };
+
+        const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
+        const sfxDot = document.getElementById('sfx-dot');
+        const sfxLabel = document.getElementById('sfx-label');
+        const sfxMuteX1 = document.getElementById('sfx-mute-x1');
+        const sfxMuteX2 = document.getElementById('sfx-mute-x2');
+        const sfxWave1 = document.getElementById('sfx-wave-1');
+        const sfxWave2 = document.getElementById('sfx-wave-2');
+
+        if (sfxToggleBtn) {
+            sfxToggleBtn.addEventListener('click', () => {
+                sfxEnabled = !sfxEnabled;
+                sfxToggleBtn.setAttribute('aria-pressed', String(sfxEnabled));
+                if (sfxDot) {
+                    sfxDot.classList.toggle('bg-amberbrand', sfxEnabled);
+                    sfxDot.classList.toggle('bg-muted/45', !sfxEnabled);
+                }
+                if (sfxLabel) sfxLabel.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+                if (sfxMuteX1) sfxMuteX1.classList.toggle('hidden', sfxEnabled);
+                if (sfxMuteX2) sfxMuteX2.classList.toggle('hidden', sfxEnabled);
+                if (sfxWave1) sfxWave1.classList.toggle('hidden', !sfxEnabled);
+                if (sfxWave2) sfxWave2.classList.toggle('hidden', !sfxEnabled);
+                if (sfxEnabled) {
+                    sfx.chime();
+                    showToast('Subtle UI sound effects enabled');
+                } else {
+                    showToast('UI sound effects muted');
+                }
+            });
+        }
+
+        document.querySelectorAll('.morph-nav-item, .roll-link').forEach((el) => {
+            el.addEventListener('mouseenter', () => sfx.tick());
+        });
 
         // ==================== 1. HAND-DRAWN DOODLES PRELOADER ENGINE ====================
         const doodleLoader = document.getElementById('doodle-loader');
@@ -1361,7 +1777,6 @@
                 return;
             }
 
-            // Cute wink + pop pause (220ms), then buttery curtain-up lift (750ms)
             doodleLoader.classList.add('is-winking');
             setTimeout(() => {
                 doodleLoader.classList.add('curtain-up');
@@ -1386,12 +1801,10 @@
                 } catch (err) {}
             }
 
-            // Reset loader state cleanly (supports Replay Intro)
             doodleLoader.classList.remove('loader-hidden', 'curtain-up', 'is-winking');
             document.body.classList.add('loader-locked');
             preloaderActive = true;
 
-            // Restart SVG draw animations on replay
             if (isReplay) {
                 doodleLoader.querySelectorAll('.doodle-draw').forEach((path) => {
                     path.style.animation = 'none';
@@ -1400,7 +1813,7 @@
                 });
             }
 
-            const totalDuration = 2400; // 2.4s comfortable reading pace
+            const totalDuration = 2400;
             const startTime = performance.now();
             const waveLength = 325;
 
@@ -1408,8 +1821,6 @@
                 if (!preloaderActive) return;
                 const elapsed = now - startTime;
                 const progress = clamp01(elapsed / totalDuration);
-
-                // Smooth easeOutCubic progression
                 const eased = 1 - Math.pow(1 - progress, 3);
                 const pct = Math.min(100, Math.round(eased * 100));
 
@@ -1417,13 +1828,9 @@
                 if (doodleWaveEl) doodleWaveEl.style.strokeDashoffset = String(waveLength * (1 - eased));
 
                 if (doodleStatusEl) {
-                    if (elapsed < 800) {
-                        doodleStatusEl.textContent = 'doodling layouts...';
-                    } else if (elapsed < 1600) {
-                        doodleStatusEl.textContent = 'polishing every pixel...';
-                    } else {
-                        doodleStatusEl.textContent = 'namaste, welcome!';
-                    }
+                    if (elapsed < 800) doodleStatusEl.textContent = 'doodling layouts...';
+                    else if (elapsed < 1600) doodleStatusEl.textContent = 'polishing every pixel...';
+                    else doodleStatusEl.textContent = 'namaste, welcome!';
                 }
 
                 if (progress < 1) {
@@ -1439,16 +1846,13 @@
             preloaderRafId = requestAnimationFrame(tick);
         }
 
-        if (doodleSkipBtn) {
-            doodleSkipBtn.addEventListener('click', () => finishPreloader(false));
-        }
+        if (doodleSkipBtn) doodleSkipBtn.addEventListener('click', () => finishPreloader(false));
         if (replayDoodleBtn) {
             replayDoodleBtn.addEventListener('click', () => {
                 window.scrollTo(0, 0);
                 runDoodlePreloader(true);
             });
         }
-        runDoodlePreloader(false);
 
         // ==================== 2. CUSTOM VELVETY rAF SMOOTH-SCROLL ENGINE ====================
         let scrollAnimId = null;
@@ -1508,7 +1912,7 @@
             const stageWidth = heroStage.clientWidth;
             const intrinsicWidth = heroWordmark.getBoundingClientRect().width;
             if (!stageWidth || !intrinsicWidth) return;
-            const targetWidth = Math.max(120, stageWidth - 10); // Exact 5px gap on left & right
+            const targetWidth = Math.max(120, stageWidth - 10);
             const idealSize = (targetWidth / intrinsicWidth) * 100;
             heroWordmark.style.fontSize = `${idealSize.toFixed(2)}px`;
             heroWordmark.style.transform = 'scaleY(1.24)';
@@ -1556,7 +1960,6 @@
         }
         requestAnimationFrame(animateAvatar);
 
-        // Periodic natural eye blink
         function scheduleAvatarBlink() {
             const delay = 2800 + Math.random() * 3400;
             setTimeout(() => {
@@ -1638,12 +2041,10 @@
             const p = curMorphProgress;
             const rect = heroNavAnchor.getBoundingClientRect();
 
-            // Start position: aligned inside #hero-nav-anchor in right white hero card
             const startW = rect.width;
             const startX = rect.left;
             const startY = Math.max(16, rect.top);
 
-            // End position: centered frosted floating pill at top
             const endW = Math.min(720, window.innerWidth - 48);
             const endX = (window.innerWidth - endW) / 2;
             const endY = 16;
@@ -1662,7 +2063,6 @@
             morphNav.style.border = `1px solid rgba(227, 221, 210, ${p.toFixed(3)})`;
             morphNav.style.boxShadow = p > 0.05 ? `0 18px 42px -18px rgba(20, 18, 16, ${(0.22 * p).toFixed(3)})` : 'none';
 
-            // Staggered brand reveal (0.12 -> 0.55)
             const brandP = clamp01((p - 0.12) / 0.43);
             if (morphBrand) {
                 morphBrand.style.maxWidth = `${(125 * brandP).toFixed(1)}px`;
@@ -1670,7 +2070,6 @@
                 morphBrand.style.pointerEvents = brandP > 0.4 ? 'auto' : 'none';
             }
 
-            // Staggered sequential glide for About -> Work -> Services -> Contact
             morphNavItems.forEach((item, idx) => {
                 const start = 0.08 + idx * 0.09;
                 const localP = clamp01((p - start) / 0.35);
@@ -1678,7 +2077,6 @@
                 item.style.transform = `translateY(${lift.toFixed(2)}px)`;
             });
 
-            // Staggered right CTA bloom (0.45 -> 0.92)
             const ctaP = clamp01((p - 0.45) / 0.47);
             if (morphCta) {
                 morphCta.style.maxWidth = `${(165 * ctaP).toFixed(1)}px`;
@@ -1699,17 +2097,6 @@
             }
         }
 
-        if (heroNavAnchor && typeof ResizeObserver !== 'undefined') {
-            new ResizeObserver(updateMorphNavbar).observe(heroNavAnchor);
-        }
-        window.addEventListener('scroll', () => {
-            updateMorphNavbar();
-            updateStackDepthEffect();
-            updateFaqProgress();
-        }, { passive: true });
-        window.addEventListener('resize', updateMorphNavbar);
-        updateMorphNavbar();
-
         // ==================== 7. MOBILE DRAWER ====================
         const mobileDrawer = document.getElementById('mobile-drawer');
         const mobileOpen = document.getElementById('mobile-menu-open');
@@ -1724,6 +2111,65 @@
         document.querySelectorAll('.mobile-nav-link').forEach((link) => {
             link.addEventListener('click', () => toggleMobileDrawer(false));
         });
+
+        // ==================== 7.5 VELOCITY-REACTIVE CROSSED DUAL MARQUEE RIBBONS ====================
+        const marqueeStage = document.getElementById('marquee-stage');
+        const marqueeTrackPrimary = document.getElementById('marquee-track-primary');
+        const marqueeTrackSecondary = document.getElementById('marquee-track-secondary');
+        let marqueeOffsetPrimary = 0;
+        let marqueeOffsetSecondary = 0;
+        let marqueeDirection = -1; // Primary moves left on scroll down, Secondary counters to the right
+        let marqueeVelocityBoost = 0;
+        let marqueeHovered = false;
+        let lastMarqueeScrollY = window.scrollY;
+
+        if (marqueeStage) {
+            marqueeStage.addEventListener('mouseenter', () => { marqueeHovered = true; });
+            marqueeStage.addEventListener('mouseleave', () => { marqueeHovered = false; });
+        }
+
+        function updateMarqueeScrollMomentum() {
+            const curY = window.scrollY;
+            const delta = curY - lastMarqueeScrollY;
+            lastMarqueeScrollY = curY;
+            if (Math.abs(delta) > 0.5) {
+                marqueeDirection = delta > 0 ? -1 : 1;
+                marqueeVelocityBoost = Math.min(7.5, marqueeVelocityBoost + Math.abs(delta) * 0.085);
+            }
+        }
+
+        function animateMarquee() {
+            const baseSpeed = marqueeHovered ? 0.24 : 0.95;
+            const speed = baseSpeed + marqueeVelocityBoost;
+
+            if (marqueeTrackPrimary) {
+                const half = marqueeTrackPrimary.querySelector('.marquee-half');
+                const halfWidth = half ? half.getBoundingClientRect().width : 0;
+                if (halfWidth > 0) {
+                    marqueeOffsetPrimary += speed * marqueeDirection;
+                    if (marqueeOffsetPrimary <= -halfWidth) marqueeOffsetPrimary += halfWidth;
+                    if (marqueeOffsetPrimary >= 0) marqueeOffsetPrimary -= halfWidth;
+                    marqueeTrackPrimary.style.transform = `translate3d(${marqueeOffsetPrimary.toFixed(2)}px, 0, 0)`;
+                }
+            }
+
+            if (marqueeTrackSecondary) {
+                const half = marqueeTrackSecondary.querySelector('.marquee-half');
+                const halfWidth = half ? half.getBoundingClientRect().width : 0;
+                if (halfWidth > 0) {
+                    // Counter-scrolls in the opposite direction for a kinetic crossed-ribbon feel
+                    marqueeOffsetSecondary += speed * 0.85 * (-marqueeDirection);
+                    if (marqueeOffsetSecondary <= -halfWidth) marqueeOffsetSecondary += halfWidth;
+                    if (marqueeOffsetSecondary >= 0) marqueeOffsetSecondary -= halfWidth;
+                    marqueeTrackSecondary.style.transform = `translate3d(${marqueeOffsetSecondary.toFixed(2)}px, 0, 0)`;
+                }
+            }
+
+            marqueeVelocityBoost *= 0.92;
+            if (marqueeVelocityBoost < 0.02) marqueeVelocityBoost = 0;
+            requestAnimationFrame(animateMarquee);
+        }
+        requestAnimationFrame(animateMarquee);
 
         // ==================== 8. 02 / EXACT 7 CURATED PROJECTS IN SCROLL-STACKING DECK ====================
         const projects = [
@@ -1985,6 +2431,7 @@
 
             workFilterBar.querySelectorAll('.work-filter-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
+                    sfx.tick();
                     activeFilter = btn.dataset.filter;
                     renderFilterButtons(currentCategories);
                     renderStackingDeck(activeFilter);
@@ -2022,6 +2469,7 @@
 
                 const card = document.createElement('article');
                 card.className = 'stack-card rounded-[26px] border border-hairline bg-white p-5 sm:p-8 lg:p-10 shadow-[0_24px_60px_-28px_rgba(20,18,16,0.18)] cursor-pointer';
+                card.setAttribute('data-cursor', 'VIEW ↗');
                 card.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                         <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
@@ -2065,6 +2513,7 @@
                 if (pinBtn) {
                     pinBtn.addEventListener('click', (ev) => {
                         ev.stopPropagation();
+                        sfx.pop();
                         if (pinnedIds.has(p.id)) {
                             pinnedIds.delete(p.id);
                             showToast(`Removed ${p.title} from Pinned`);
@@ -2078,13 +2527,17 @@
                     });
                 }
 
-                card.addEventListener('click', () => openModal(origIndex));
+                card.addEventListener('click', () => {
+                    sfx.click();
+                    openModal(origIndex);
+                });
                 wrapper.appendChild(card);
                 workStackDeck.appendChild(wrapper);
                 stackCardEls.push({ wrapper, card });
             });
 
             updateStackDepthEffect();
+            if (typeof bindSmartCursorTargets === 'function') bindSmartCursorTargets();
         }
 
         function updateStackDepthEffect() {
@@ -2176,6 +2629,7 @@
             faqItemEls.forEach((el) => {
                 const btn = el.querySelector('.faq-toggle');
                 btn.addEventListener('click', () => {
+                    sfx.click();
                     const wasOpen = el.classList.contains('open');
                     faqItemEls.forEach((other) => other.classList.remove('open'));
                     if (!wasOpen) el.classList.add('open');
@@ -2195,6 +2649,179 @@
             const num = currentIdx + 1;
             faqCounterEl.textContent = `READING ${String(num).padStart(2, '0')} / ${String(faqItemEls.length).padStart(2, '0')}`;
             faqBarEl.style.width = `${((num / faqItemEls.length) * 100).toFixed(2)}%`;
+        }
+
+        // ==================== 10.5 DRAGGABLE TESTIMONIAL / COLLABORATOR CARD STACK ====================
+        const testimonials = [
+            {
+                quote: 'Shashi rebuilt our storefront from scratch in under two weeks. The typography, mobile speed, and smooth cart flow immediately made our brand feel ten times more premium.',
+                name: 'Rohan Malhotra',
+                role: 'Founder · D2C Streetwear Label',
+                tag: 'STOREFRONT BUILD',
+                initials: 'RM',
+                tilt: -2.2
+            },
+            {
+                quote: 'Rare to find a developer who obsesses over micro-animations and clean code equally. Every hover state and scroll transition landed exactly as envisioned—zero jank on phones.',
+                name: 'Ananya Verma',
+                role: 'Creative Director · Independent Studio',
+                tag: 'BRAND & MOTION',
+                initials: 'AV',
+                tilt: 2.0
+            },
+            {
+                quote: 'Communication was razor-clear from day one. Shashi sent working browser previews every few days instead of static mockups, so launch day was completely stress-free.',
+                name: 'Kabir Deshmukh',
+                role: 'Co-Founder · SaaS Productivity Tool',
+                tag: 'REACT & VITE APP',
+                initials: 'KD',
+                tilt: -1.4
+            },
+            {
+                quote: 'Our previous site felt dated and took forever to load. Shashi gave us an editorial flagship that loads instantaneously and doubled the number of client inquiries in month one.',
+                name: 'Meera Nair',
+                role: 'Principal · Architecture & Interiors',
+                tag: 'EDITORIAL REDESIGN',
+                initials: 'MN',
+                tilt: 1.8
+            }
+        ];
+
+        const testimonialStage = document.getElementById('testimonial-stage');
+        const tCounterEl = document.getElementById('t-counter');
+        const tPrevBtn = document.getElementById('t-prev-btn');
+        const tNextBtn = document.getElementById('t-next-btn');
+
+        let tOrder = testimonials.map((_, idx) => idx);
+        let tCardNodes = [];
+
+        function layoutTestimonialStack() {
+            if (!tCardNodes.length) return;
+            tOrder.forEach((origIdx, stackPos) => {
+                const el = tCardNodes[origIdx];
+                if (!el) return;
+                const isTop = stackPos === 0;
+                const yOffset = stackPos * 12;
+                const scale = 1 - stackPos * 0.045;
+                const rot = isTop ? 0 : testimonials[origIdx].tilt * (stackPos % 2 === 0 ? 1 : -1);
+                el.style.zIndex = String(testimonials.length - stackPos);
+                el.style.transform = `translate3d(0px, ${yOffset}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+                el.style.opacity = stackPos > 3 ? '0' : String((1 - stackPos * 0.14).toFixed(2));
+                el.style.pointerEvents = isTop ? 'auto' : 'none';
+                el.style.cursor = isTop ? 'grab' : 'default';
+            });
+            if (tCounterEl) {
+                tCounterEl.textContent = `${String(tOrder[0] + 1).padStart(2, '0')} / ${String(testimonials.length).padStart(2, '0')}`;
+            }
+        }
+
+        function cycleTestimonial(direction) {
+            if (!tCardNodes.length) return;
+            sfx.pop();
+            if (direction > 0) {
+                const topIdx = tOrder[0];
+                const topEl = tCardNodes[topIdx];
+                if (topEl) {
+                    topEl.style.transform = 'translate3d(340px, -24px, 0) rotate(14deg)';
+                    topEl.style.opacity = '0';
+                }
+                setTimeout(() => {
+                    tOrder.push(tOrder.shift());
+                    layoutTestimonialStack();
+                }, 220);
+            } else {
+                tOrder.unshift(tOrder.pop());
+                layoutTestimonialStack();
+            }
+        }
+
+        if (testimonialStage) {
+            testimonialStage.innerHTML = '';
+            tCardNodes = testimonials.map((item, idx) => {
+                const card = document.createElement('article');
+                card.className = 't-card rounded-[26px] bg-white border border-hairline p-6 sm:p-8 shadow-[0_24px_60px_-28px_rgba(20,18,16,0.22)] flex flex-col justify-between';
+                card.setAttribute('data-cursor', 'FLICK ↔');
+                card.setAttribute('data-cursor-accent', 'true');
+                card.innerHTML = `
+                    <span class="doodle-tape" aria-hidden="true"></span>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <span class="px-3 py-1 rounded-full bg-paper border border-hairline font-mono text-[10px] font-bold text-amberdeep tracking-wider">${escapeHtml(item.tag)}</span>
+                        <span class="font-mono text-[11px] text-amberbrand tracking-widest">★★★★★</span>
+                    </div>
+                    <blockquote class="editorial-serif text-2xl sm:text-[1.95rem] text-charcoal leading-[1.22] my-auto py-4">
+                        “${escapeHtml(item.quote)}”
+                    </blockquote>
+                    <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-charcoal text-amberbright font-mono text-xs font-bold flex items-center justify-center shrink-0">${escapeHtml(item.initials)}</span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-charcoal">${escapeHtml(item.name)}</p>
+                                <p class="text-[11px] text-muted">${escapeHtml(item.role)}</p>
+                            </div>
+                        </div>
+                        <span class="handwritten-note text-lg text-amberdeep hidden sm:inline">note #0${idx + 1}</span>
+                    </div>
+                `;
+
+                // Drag & Flick Spring Physics
+                let dragging = false;
+                let startX = 0;
+                let startY = 0;
+                let dx = 0;
+                let dy = 0;
+
+                card.addEventListener('pointerdown', (e) => {
+                    if (tOrder[0] !== idx) return;
+                    dragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    dx = 0;
+                    dy = 0;
+                    card.classList.add('is-dragging');
+                    card.setPointerCapture(e.pointerId);
+                });
+
+                card.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    dx = e.clientX - startX;
+                    dy = e.clientY - startY;
+                    const rot = dx * 0.055;
+                    card.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy * 0.35).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+                });
+
+                function finishCardDrag() {
+                    if (!dragging) return;
+                    dragging = false;
+                    card.classList.remove('is-dragging');
+                    if (Math.abs(dx) > 85) {
+                        const flyX = dx > 0 ? 420 : -420;
+                        const flyRot = dx > 0 ? 18 : -18;
+                        sfx.pop();
+                        card.style.transform = `translate3d(${flyX}px, ${(dy * 0.3).toFixed(1)}px, 0) rotate(${flyRot}deg)`;
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            tOrder.push(tOrder.shift());
+                            layoutTestimonialStack();
+                        }, 210);
+                    } else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+                        // Gentle tap/click cycles card smoothly
+                        cycleTestimonial(1);
+                    } else {
+                        // Spring back to rest
+                        layoutTestimonialStack();
+                    }
+                }
+
+                card.addEventListener('pointerup', finishCardDrag);
+                card.addEventListener('pointercancel', finishCardDrag);
+
+                testimonialStage.appendChild(card);
+                return card;
+            });
+
+            layoutTestimonialStack();
+            if (tPrevBtn) tPrevBtn.addEventListener('click', () => cycleTestimonial(-1));
+            if (tNextBtn) tNextBtn.addEventListener('click', () => cycleTestimonial(1));
         }
 
         // ==================== 11. CASE STUDY LIGHTBOX MODAL ====================
@@ -2260,7 +2887,9 @@
             });
         }
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
+            if (e.key === 'Escape') {
+                closeModal();
+            }
         });
 
         // ==================== 12. TOAST, COPY EMAIL & CONTACT FORM ====================
@@ -2285,6 +2914,7 @@
             ta.select();
             try {
                 document.execCommand('copy');
+                sfx.pop();
                 showToast(`Copied ${SITE_CONFIG.email}`);
             } catch (err) {
                 showToast('Could not copy email');
@@ -2293,12 +2923,48 @@
         }
         document.querySelectorAll('.copy-email-trigger').forEach((btn) => btn.addEventListener('click', copyEmail));
 
-        // Project type pills
+        // ==================== 12.5 LIVE PROJECT SCOPE & TIMELINE ESTIMATOR ====================
         let selectedProjectType = 'Portfolio / Brand Site';
+        let baseMinDays = 5;
+        let baseMaxDays = 8;
+        const selectedAddons = new Map();
+
         const typePills = document.querySelectorAll('.project-type-pill');
+        const addonBtns = document.querySelectorAll('.scope-addon-btn');
+        const estimatorTimelineBadge = document.getElementById('estimator-timeline-badge');
+        const estimatorTierEl = document.getElementById('estimator-tier');
+
+        function getEstimatedTimelineSummary() {
+            let minD = baseMinDays;
+            let maxD = baseMaxDays;
+            selectedAddons.forEach((v) => {
+                minD += v.min;
+                maxD += v.max;
+            });
+            let label = `~${minD}–${maxD} days`;
+            if (minD >= 14) {
+                const minW = Math.max(2, Math.round(minD / 7));
+                const maxW = Math.max(minW + 1, Math.ceil(maxD / 7));
+                label = `~${minW}–${maxW} weeks`;
+            }
+            let tier = 'Focused Sprint';
+            if (maxD >= 24) tier = 'Full Flagship';
+            else if (maxD >= 14) tier = 'Standard Build';
+            return { label, tier, addonsList: Array.from(selectedAddons.keys()) };
+        }
+
+        function updateEstimatorUI() {
+            const { label, tier } = getEstimatedTimelineSummary();
+            if (estimatorTimelineBadge) estimatorTimelineBadge.textContent = label;
+            if (estimatorTierEl) estimatorTierEl.textContent = tier;
+        }
+
         typePills.forEach((pill) => {
             pill.addEventListener('click', () => {
+                sfx.tick();
                 selectedProjectType = pill.dataset.type;
+                baseMinDays = Number(pill.dataset.minDays || 5);
+                baseMaxDays = Number(pill.dataset.maxDays || 8);
                 typePills.forEach((p) => {
                     const match = p === pill;
                     p.classList.toggle('bg-amberbrand', match);
@@ -2308,8 +2974,35 @@
                     p.classList.toggle('text-charcoal', !match);
                     p.classList.toggle('border-hairline', !match);
                 });
+                updateEstimatorUI();
             });
         });
+
+        addonBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                sfx.pop();
+                const name = btn.dataset.addon;
+                const active = selectedAddons.has(name);
+                if (active) {
+                    selectedAddons.delete(name);
+                } else {
+                    selectedAddons.set(name, {
+                        min: Number(btn.dataset.addMin || 2),
+                        max: Number(btn.dataset.addMax || 3)
+                    });
+                }
+                const nowActive = !active;
+                btn.setAttribute('aria-pressed', String(nowActive));
+                btn.classList.toggle('bg-charcoal', nowActive);
+                btn.classList.toggle('text-white', nowActive);
+                btn.classList.toggle('border-charcoal', nowActive);
+                btn.classList.toggle('bg-white', !nowActive);
+                btn.classList.toggle('text-charcoal', !nowActive);
+                btn.classList.toggle('border-hairline', !nowActive);
+                updateEstimatorUI();
+            });
+        });
+        updateEstimatorUI();
 
         const contactForm = document.getElementById('contact-form');
         const contactSuccessState = document.getElementById('contact-success-state');
@@ -2325,13 +3018,16 @@
                 e.preventDefault();
                 const name = document.getElementById('c-name').value.trim();
                 const email = document.getElementById('c-email').value.trim();
-                const budget = document.getElementById('c-budget').value;
                 const brief = document.getElementById('c-brief').value.trim();
                 if (!name || !email || !brief) { showToast('Please fill out all required fields'); return; }
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email'); return; }
 
+                const estimate = getEstimatedTimelineSummary();
+                const addonsSummary = estimate.addonsList.length ? estimate.addonsList.join(', ') : 'Core build only';
+                const scopeSummary = `${estimate.tier} (${estimate.label}) · Add-ons: ${addonsSummary}`;
+
                 const subject = encodeURIComponent(`Project Inquiry: ${selectedProjectType} from ${name}`);
-                const body = encodeURIComponent(`Hi Shashi,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${selectedProjectType}\nEstimated Scope: ${budget}\n\nDetails:\n${brief}`);
+                const body = encodeURIComponent(`Hi Shashi,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${selectedProjectType}\nEstimated Scope: ${scopeSummary}\n\nDetails:\n${brief}`);
                 if (contactMailtoFallback) {
                     contactMailtoFallback.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
                 }
@@ -2347,12 +3043,12 @@
                             body: JSON.stringify({
                                 access_key: SITE_CONFIG.web3formsKey,
                                 subject: `New Portfolio Inquiry (${selectedProjectType}) from ${name}`,
-                                name, email, project_type: selectedProjectType, budget, message: brief
+                                name, email, project_type: selectedProjectType, scope_estimate: scopeSummary, message: brief
                             })
                         });
                         if (!res.ok) throw new Error('Submission failed');
                         if (contactMailtoFallback) contactMailtoFallback.classList.add('hidden');
-                        contactSuccessText.textContent = `Thanks, ${name}! Your ${selectedProjectType} (${budget}) brief has been sent directly to Shashi—I’ll reply to ${email} within 24 hours.`;
+                        contactSuccessText.textContent = `Thanks, ${name}! Your ${selectedProjectType} (${estimate.label}) brief has been sent directly to Shashi—I’ll reply to ${email} within 24 hours.`;
                     } catch (err) {
                         if (contactMailtoFallback) contactMailtoFallback.classList.remove('hidden');
                         contactSuccessText.textContent = `Couldn’t reach the mail server automatically—click below to send your pre-filled brief directly from your email app.`;
@@ -2363,9 +3059,10 @@
                     }
                 } else {
                     if (contactMailtoFallback) contactMailtoFallback.classList.remove('hidden');
-                    contactSuccessText.textContent = `Thanks, ${name}! Click “Open in Email App” below to dispatch your pre-filled ${selectedProjectType} brief directly to ${SITE_CONFIG.email}.`;
+                    contactSuccessText.textContent = `Thanks, ${name}! Click “Open in Email App” below to dispatch your pre-filled ${selectedProjectType} (${estimate.label}) brief directly to ${SITE_CONFIG.email}.`;
                 }
 
+                sfx.chime();
                 contactForm.classList.add('hidden');
                 contactSuccessState.classList.remove('hidden');
                 contactForm.reset();
@@ -2401,6 +3098,83 @@
             });
         }, { threshold: 0.08 });
         document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+        // ==================== 15. MAGNETIC PILL BUTTONS (DESKTOP FINE POINTER) ====================
+        if (isFinePointer) {
+            document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+                    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+                    const moveX = Math.max(-8, Math.min(8, relX * 7));
+                    const moveY = Math.max(-6, Math.min(6, relY * 5));
+                    btn.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate3d(0, 0, 0)';
+                });
+            });
+        }
+
+        // ==================== 16. CONTEXT-AWARE FLOATING PILL CURSOR (DESKTOP) ====================
+        let scTargetX = -100;
+        let scTargetY = -100;
+        let scCurX = -100;
+        let scCurY = -100;
+        let scActive = false;
+
+        function bindSmartCursorTargets() {
+            if (!isFinePointer || !smartCursor) return;
+            document.querySelectorAll('[data-cursor]').forEach((el) => {
+                if (el.dataset.cursorBound === '1') return;
+                el.dataset.cursorBound = '1';
+                el.addEventListener('mouseenter', () => {
+                    smartCursor.textContent = el.dataset.cursor;
+                    smartCursor.classList.toggle('is-accent', el.dataset.cursorAccent === 'true');
+                    smartCursor.classList.add('is-active');
+                    scActive = true;
+                });
+                el.addEventListener('mouseleave', () => {
+                    smartCursor.classList.remove('is-active', 'is-accent');
+                    scActive = false;
+                });
+            });
+        }
+
+        if (isFinePointer && smartCursor) {
+            window.addEventListener('mousemove', (e) => {
+                scTargetX = e.clientX + 18;
+                scTargetY = e.clientY + 18;
+            }, { passive: true });
+
+            function animateSmartCursor() {
+                scCurX += (scTargetX - scCurX) * 0.2;
+                scCurY += (scTargetY - scCurY) * 0.2;
+                const scale = scActive ? 1 : 0.72;
+                smartCursor.style.transform = `translate3d(${scCurX.toFixed(1)}px, ${scCurY.toFixed(1)}px, 0) scale(${scale})`;
+                requestAnimationFrame(animateSmartCursor);
+            }
+            requestAnimationFrame(animateSmartCursor);
+            bindSmartCursorTargets();
+        }
+
+        // ==================== 17. FINAL BOOTSTRAP & SCROLL LISTENERS ====================
+        if (heroNavAnchor && typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(updateMorphNavbar).observe(heroNavAnchor);
+        }
+        window.addEventListener('scroll', () => {
+            updateMorphNavbar();
+            updateMarqueeScrollMomentum();
+            updateStackDepthEffect();
+            updateFaqProgress();
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+            updateMorphNavbar();
+        });
+
+        updateMorphNavbar();
+        updateFaqProgress();
+        runDoodlePreloader(false);
 
         })();
     </script>
